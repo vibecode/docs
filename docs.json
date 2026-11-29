@@ -25,6 +25,7 @@
             "pages": [
               "getting-started/creating-first-app",
               "getting-started/native-ios-apps",
+              "guides/install-swift-app-on-iphone",
               "guides/build-iphone-app-with-ai",
               "guides/swift-vs-react-native",
               "getting-started/web-to-mobile"
