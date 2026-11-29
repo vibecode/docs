@@ -1,11 +1,11 @@
 ---
 title: "How to Install Your Vibe Coded Swift App onto Your Phone in 30 Seconds (No TestFlight Needed)"
 sidebarTitle: "Install on Your iPhone"
-description: "Put the Swift app you built in Vibecode on your own iPhone in 30 seconds. Click Install on iPhone, scan the QR code, tap Install. No TestFlight, no Mac, no Xcode, no App Store review."
+description: "Install your Vibecode Swift app on your iPhone in 30 seconds. Scan a QR code and tap Install. No TestFlight, no Mac, no Xcode, no App Store review."
 keywords: ["install swift app on iphone", "install app on iphone without testflight", "vibe coded app on my phone", "test ios app on iphone without xcode", "install ios app without app store", "sideload swift app", "vibecode install on iphone"]
 ---
 
-**Click Install on iPhone, scan the QR code, tap Install. Your Swift app is on your Home Screen.** No TestFlight, no Mac, no Xcode and no App Store review. Vibecode builds the app in the cloud, signs it for your iPhone and hands you an install link.
+**Click Install on iPhone, scan the QR code, tap Install. Your Swift app is on your Home Screen.** No TestFlight, no Mac, no Xcode, no App Store review. Vibecode builds and signs it in the cloud. You just scan and open.
 
 <video controls playsInline preload="metadata" className="w-full rounded-xl" poster="/images/videos/install-swift-app-on-iphone-poster.jpg" src="/images/videos/install-swift-app-on-iphone.mp4" />
 
@@ -13,7 +13,7 @@ keywords: ["install swift app on iphone", "install app on iphone without testfli
 
 <Steps>
   <Step title="Click Install on iPhone">
-    Open your Swift project on the web and click **Install on iPhone** under the preview (or **Publish → Install**). If you haven't built this version yet, click **Build and install**. The first build takes a few minutes; you can keep building while it runs.
+    Open your Swift project on the web and click **Install on iPhone** under the preview (or **Publish → Install**). On a new version, click **Build and install**. It compiles in the cloud while you keep working.
 
     <Frame caption="Install on iPhone sits next to the simulator">
       <img src="/images/install-on-iphone/install-on-iphone-button.png" alt="The Install on iPhone button next to the cloud simulator" style={{ maxWidth: "560px" }} />
@@ -49,13 +49,13 @@ You do these once. After that, every install is the 30-second version above.
 
 ### 1. Connect your Apple Developer account
 
-Installing on a real iPhone needs a paid [Apple Developer Program](https://developer.apple.com/programs/) membership ($99/year). New to it? See [How to Create an Apple Developer Account](/guides/apple-developer-account).
+Apple requires an [Apple Developer Program](https://developer.apple.com/programs/) membership ($99/year) to install on an iPhone. Need one? Follow [How to Create an Apple Developer Account](/guides/apple-developer-account).
 
-When the panel says **Apple credentials needed**, **sign in with your Apple ID** (enter the code Apple sends to your devices) and Vibecode creates the App Store Connect API key for you. You can also paste a key yourself: issuer ID, key ID, `.p8` file and team ID, with the **App Manager** or **Admin** role. You connect once, and Vibecode reuses it for every build. To change it later, open **Settings → Apple Developer** on the web.
+When the panel says **Apple credentials needed**, **sign in with your Apple ID**. Vibecode creates your App Store Connect API key for you and reuses it for every build. You can also paste your own **App Manager** or **Admin** key (issuer ID, key ID, `.p8` file and team ID), or change it later in **Settings → Apple Developer**.
 
 ### 2. Register your iPhone
 
-When the panel says **Register your iPhone**, scan its QR code with your iPhone and tap **Register Device**. Tap **Allow**, then open **Settings**, tap **Profile Downloaded** and **Install**. The profile only shares your iPhone's device ID, and Vibecode adds it to your Apple Developer account for you. The panel moves on by itself when it's done.
+When the panel says **Register your iPhone**, scan the QR code and tap **Register Device**, then **Allow**. Open **Settings → Profile Downloaded → Install**. Vibecode adds your iPhone's device ID to your Apple Developer account and moves on by itself.
 
 <Frame caption="Register This iPhone, on your iPhone">
   <img src="/images/install-on-iphone/register-iphone.png" alt="The Register This iPhone page in Safari with a Register Device button" style={{ maxWidth: "320px" }} />
@@ -63,7 +63,7 @@ When the panel says **Register your iPhone**, scan its QR code with your iPhone 
 
 ### 3. Turn on Developer Mode
 
-iOS 16 and later won't open apps installed from a link until Developer Mode is on. Go to **Settings → Privacy & Security → Developer Mode**, turn it on and tap **Restart**. After your iPhone restarts, confirm with your passcode. The install page has a switch, **I've turned on Developer Mode**, that unlocks the **Install** button.
+Go to **Settings → Privacy & Security → Developer Mode**, turn it on and tap **Restart**. Confirm with your passcode after the restart. Back on the install page, flip **I've turned on Developer Mode** to unlock **Install**.
 
 <Frame caption="Settings → Privacy & Security → Developer Mode">
   <img src="/images/install-on-iphone/developer-mode.jpg" alt="The Developer Mode switch and the Restart prompt in iPhone Settings" style={{ maxWidth: "320px" }} />
@@ -71,21 +71,21 @@ iOS 16 and later won't open apps installed from a link until Developer Mode is o
 
 ## Put It on a Friend's iPhone
 
-Under **Share with a friend** in the install panel, copy the registration link and send it. Your friend opens it in Safari on their iPhone and taps **Register Device**. Then send them the install link; it works on every iPhone you've registered. Apple allows up to 100 iPhones per developer account each year.
+Put your app on up to 100 iPhones a year, no App Store needed. Under **Share with a friend**, copy the registration link and send it. Your friend opens it in Safari and taps **Register Device**. Then send the install link. It works on every iPhone you've registered.
 
 Want to share with more people, or with testers outside your circle? Use [TestFlight](/guides/testflight) or [publish to the App Store](/getting-started/deploy-app-store).
 
 ## Why You Don't Need TestFlight
 
-TestFlight is built for beta testing with lots of people: you upload to App Store Connect, wait for processing (and for App Review before outside testers can join), and everyone installs through the TestFlight app. To try your own app on your own phone, you skip all of that. Vibecode signs the build for the iPhones registered to your Apple Developer account and installs it straight from a link.
+TestFlight means uploading to App Store Connect, waiting on processing and Apple review, and making everyone download the TestFlight app. Skip all of it. Vibecode signs your build for your iPhone and installs it straight from a link.
 
 | | Install on iPhone | TestFlight |
 | --- | --- | --- |
-| **Time to your phone** | Scan and tap | Upload, processing, then invite |
+| **Time to your phone** | 30 seconds | Upload, processing, then invites |
 | **Apple review** | None | Needed for external testers |
 | **Extra app** | None | TestFlight app |
 | **Who can install** | iPhones you register (up to 100) | Up to 10,000 testers |
-| **Best for** | Trying your app on your phone today | Beta testing with lots of people |
+| **Best for** | Running your app on your phone right now | Large external betas |
 
 ## Troubleshooting
 
