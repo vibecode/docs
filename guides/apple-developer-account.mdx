@@ -1,11 +1,19 @@
 ---
-title: "How to Create an Apple Developer Account: Cost and Enrollment (2026)"
+title: "Apple Developer Account: $99 a Year, Free vs Paid (2026)"
 sidebarTitle: "Apple Developer Account"
-description: "An Apple Developer account costs $99 per year and is required to publish on the App Store. Here's how to enroll as an individual or organization, what you need (D-U-N-S Number, ID), how long it takes, and how to connect it to Vibecode."
-keywords: ["apple developer account", "apple developer program", "create apple developer account", "apple developer account cost", "apple developer program cost", "does it cost money to put an app on the app store"]
+description: "An Apple Developer account costs $99 a year. Free vs paid, individual vs organization, D-U-N-S, how long approval takes, and how Vibecode publishes your app with it."
+keywords: ["apple developer account", "apple developer account cost", "apple developer account price", "apple developer account free", "apple developer program", "create apple developer account", "apple developer program cost", "d-u-n-s number apple", "apple developer account pending"]
 ---
 
-**An Apple Developer account is a paid Apple Developer Program membership, and you need one to publish apps on the App Store or TestFlight. It costs $99 per year (shown in local currency where available), covers as many apps as you want, and nonprofits, accredited schools, and government entities can ask for a fee waiver.** To create one, sign in with an Apple Account that has two-factor authentication turned on, enroll in the Apple Developer app or at [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll/), choose **Individual** or **Organization** (organizations need a free D-U-N-S Number), verify your identity, and pay.
+<Tip>
+**TL;DR:** An Apple Developer account costs **$99 a year**. You need it to publish on the App Store and use TestFlight. A free Apple Account only runs apps on your own devices.
+
+Individuals can enroll in one sitting; companies need a free D-U-N-S Number first. Vibecode then builds, signs and submits your app under your account, with no Mac needed.
+</Tip>
+
+**An Apple Developer account is a paid Apple Developer Program membership, and you need one to publish apps on the App Store or TestFlight.** It costs $99 per year, shown in local currency where available. One membership covers as many apps as you want. Nonprofits, accredited schools, and government entities can ask for a fee waiver.
+
+To create one, sign in with an Apple Account that has two-factor authentication turned on. Enroll in the Apple Developer app or at [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll/). Choose **Individual** or **Organization** (organizations need a free D-U-N-S Number), verify your identity, and pay.
 
 ## Apple Developer Program at a Glance
 
@@ -18,6 +26,21 @@ keywords: ["apple developer account", "apple developer program", "create apple d
 | **Where to enroll** | The Apple Developer app (iPhone, iPad, or Mac) or the web |
 | **Renewal** | Yearly. App enrollments auto-renew as a subscription; web enrollments can turn on auto-renew. |
 | **If it expires** | Your apps are removed from sale and you can't submit updates. Apps people already downloaded keep working. |
+
+## Free vs Paid Apple Developer Account
+
+Any Apple Account can sign in to Apple's developer site for free. Only the paid program lets you ship.
+
+| | Free Apple Account | Paid Apple Developer Program ($99/year) |
+|---|---|---|
+| **Read docs, download Xcode** | Yes | Yes |
+| **Run your app on your own iPhone** | Yes, from Xcode on a Mac, and you reinstall it every 7 days | Yes, for a year per build. Vibecode's **Install** works without a Mac. |
+| **Publish on the App Store** | No | Yes, as many apps as you want |
+| **TestFlight beta testing** | No | Yes, up to 10,000 external testers |
+| **Push notifications, Sign in with Apple, iCloud, in-app purchases** | No | Yes |
+| **Sell apps and subscriptions** | No | Yes, after you sign the Paid Apps Agreement |
+
+So if you only want to try your app on your own phone with Xcode, the free account works. To put it in front of anyone else, you need the $99 program.
 
 ## Individual or Organization?
 
@@ -74,6 +97,30 @@ If you pay by credit card as an individual, use a card in your own name. Otherwi
 
 So yes, it costs money to put an app on the App Store: at least $99 a year, even if your app is free.
 
+## How Long Does Apple Developer Approval Take?
+
+| You enroll as | Typical wait | What slows it down |
+|---|---|---|
+| **Individual, in the Apple Developer app** | Minutes after you pay | A name that doesn't match your ID |
+| **Individual, on the web** | Usually within 24 hours | A card in someone else's name |
+| **Organization with a D-U-N-S Number** | A few business days for Apple's checks | A legal name that doesn't match the D-U-N-S record |
+| **Organization without one** | Up to 5 business days for the number, 2 more for Apple to see it, then Apple's checks | A website that's a social page or parked domain |
+
+**Stuck on "pending"?** If 24 hours pass after you pay with no email, contact Apple Developer Support with your Enrollment ID. Don't start a second enrollment with the same Apple Account.
+
+## Vibecode Submits With Your Account
+
+You keep full ownership. Your app is published under your developer account, with your name or your company's as the seller.
+
+1. In your Vibecode project, click **Publish**, then **Publish to App Store**
+2. Sign in with your Apple ID once. Vibecode creates an App Store Connect API key for your account.
+3. Confirm your bundle ID, like `com.yourname.habittracker`
+4. Vibecode builds and signs the app on cloud Macs, uploads it, fills in the listing with you, and submits it for review
+
+![The Publish menu in a Vibecode iOS project, with Install and Publish to App Store](/images/screens/publish-menu-ios.png)
+
+App Store submission starts on the [Plus plan](https://www.vibecodeapp.com/pricing). For the full bill, see [what it costs to publish an app](https://www.vibecodeapp.com/blog/cost-to-publish-an-app), and for Apple's current wait, the [live App Store review time](https://www.vibecodeapp.com/app-store-review-time).
+
 ## Connect Your Apple Developer Account to Vibecode
 
 Once your membership is active, Vibecode uses it to install apps on your iPhone and to publish to the App Store. Your apps are published under your account and your name.
@@ -98,7 +145,7 @@ Once your membership is active, Vibecode uses it to install apps on your iPhone 
   </Accordion>
 
   <Accordion title="Is there a free Apple Developer account?">
-    You can sign in to Apple's developer site with any Apple Account to read documentation and download tools, but publishing to the App Store or TestFlight requires the paid Apple Developer Program membership.
+    Yes, in a limited way. Any Apple Account can read Apple's documentation, download Xcode, and run apps on your own devices from a Mac. Publishing to the App Store or TestFlight requires the paid $99 a year membership.
   </Accordion>
 
   <Accordion title="How long does it take to get an Apple Developer account?">
@@ -125,8 +172,8 @@ Once your membership is active, Vibecode uses it to install apps on your iPhone 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Publish to the App Store" icon="apple" href="/getting-started/deploy-app-store">
-    Build, upload, and submit your app
+  <Card title="How to Publish an App on the App Store" icon="apple" href="https://www.vibecodeapp.com/blog/how-to-publish-an-app-on-the-app-store">
+    Every step, no Mac needed
   </Card>
   <Card title="Review Guidelines Checklist" icon="list-check" href="/guides/app-store-review-guidelines">
     Avoid the most common rejections
