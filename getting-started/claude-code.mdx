@@ -11,7 +11,7 @@ As of November 2026, there are three ways to do it:
 
 - **In your terminal.** Install Claude Code with one command, run `claude` in your project folder, and sign in with a paid Claude plan (Pro is $20/month, or $17/month billed yearly).
 - **In VS Code or Cursor**, with Anthropic's Claude Code extension.
-- **In Vibecode, with no setup.** Vibecode runs Claude Code for you in a cloud sandbox. Build a native Swift iPhone app, a React Native app for iPhone and Android, or a web app from your browser or phone. No terminal, no Claude subscription, and your first app build is free.
+- **In Vibecode, with no setup.** Vibecode runs Claude Code for you in a cloud sandbox. Build a native Swift iPhone app, a web app, or both from your browser or phone. No terminal, no Claude subscription, and your first app build is free.
 
 ## Claude Code at a Glance
 
@@ -33,16 +33,16 @@ You have two ways to do it.
 
 **In Vibecode:** you skip all of that. Vibecode runs Claude Code in a cloud sandbox.
 
-You type what you want in your browser or the Vibecode iPhone app. Claude builds a native Swift iPhone app, a React Native app for iPhone and Android, or a web app.
+You type what you want in your browser or the Vibecode iPhone app. Claude builds a native Swift iPhone app, a web app, or both in one project.
 
-A mobile app runs in a live iOS Simulator in your browser, or on your phone. A web app opens in a browser preview.
+An iPhone app runs in a live iOS Simulator in your browser, or on your phone. A web app opens in a browser preview.
 
 | | Claude Code on your computer | Claude Code in Vibecode |
 |---|---|---|
 | **Setup** | Install Claude Code, Node, Expo or Xcode | None. Open a browser or the iPhone app |
 | **Terminal** | Yes | No |
 | **iPhone preview** | iOS Simulator needs a Mac; Expo Go on your phone | Live simulator in the browser, on any computer, or on your phone |
-| **Publish to the App Store** | You set up signing and upload yourself | Built in on [Plus](https://www.vibecodeapp.com/pricing) ($20/month). Swift apps: **Publish → Publish to App Store**. React Native apps: **Deploy → Submit to App Store** |
+| **Publish to the App Store** | You set up signing and upload yourself | Built in on [Plus](https://www.vibecodeapp.com/pricing) ($20/month). **Publish → Publish to App Store** |
 | **Pay with** | Claude Pro ($20/month) or more | First app build free, then Vibecode credits. No Claude plan needed |
 
 Start here: [Build an iPhone app with AI](/guides/build-iphone-app-with-ai).
@@ -228,7 +228,7 @@ For other AI tools and troubleshooting, see [Connect Vibecode to Your AI Tool](/
 
 Every Vibecode project gets its own cloud sandbox, and Claude Code is the agent that works in it. When you send a prompt:
 
-1. Claude Code plans the change and writes the code: **Swift and SwiftUI** for an [iOS app](/getting-started/native-ios-apps), **React Native and Expo** for a Mobile app (iOS and Android), or a **web app**
+1. Claude Code plans the change and writes the code: **Swift and SwiftUI** for an [iOS app](/getting-started/native-ios-apps), or a **web app**
 2. It adds what the app needs, such as a [database and login](/features/backend-auth), [image generation](/features/image-generation), [sound](/features/sound-generation), and [haptics](/features/haptics)
 3. It opens your app, taps or clicks through what it changed, and fixes what it finds ([agent testing](/features/agent-testing))
 4. You see the result in the live preview and keep chatting to change it

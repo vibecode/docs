@@ -9,19 +9,21 @@ The Vibecode web app at [vibecodeapp.com](https://www.vibecodeapp.com) lets you 
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" poster="/images/videos/web-3d-space-game-poster.jpg" src="/images/videos/web-3d-space-game.mp4" />
 </Frame>
 
-It builds all three project types:
+It builds every project type:
 
 - **iOS app**: a native Swift app for iPhone and iPad. See [Native iOS Apps](/getting-started/native-ios-apps).
-- **Mobile app**: a React Native app for iOS and Android
 - **Web app**: a website or web app that runs in any browser
+- **Website & iOS**: both in one project
+
+Existing **Mobile app** (React Native and Expo) projects also open here, but new projects no longer start as Expo.
 
 ## Start a Project
 
-- **From the home page:** type your idea in the prompt box ("What do you want to create?"). Use the platform picker in the prompt box to choose **Web**, **Mobile**, or **iOS**, then send.
-- **From your projects:** click **New app** in the sidebar (or **Create** on the **Workspaces** page). Choose **Mobile app**, **Web app**, or **iOS app**, then describe what you want to build.
+- **From the home page:** type your idea in the prompt box ("What do you want to create?"). Use the platform picker in the prompt box to choose **Web** or **iOS**, then send.
+- **From your projects:** click **New app** in the sidebar (or **Create** on the **Workspaces** page). Choose **Web app**, **iOS app**, or **Website & iOS**, then describe what you want to build.
 
-<Frame caption="New app: pick Mobile app, Web app, or iOS app">
-  <img src="/images/screens/new-app-menu.png" alt="New app: pick Mobile app, Web app, or iOS app" style={{ maxWidth: "285px" }} />
+<Frame caption="New app: pick Web app, iOS app, or Website & iOS">
+  <img src="/images/screens/new-app-menu.png" alt="New app: pick Web app, iOS app, or Website & iOS" style={{ maxWidth: "285px" }} />
 </Frame>
 
 The platform picker only appears before a project is created.
@@ -48,7 +50,7 @@ A project opens with the chat on the left and your app on the right.
 What you see depends on the project type:
 
 - **Web app**: a browser preview. Switch between **Desktop**, **Tablet**, and **Mobile** sizes, or open it in a new tab.
-- **Mobile app**: runs in the browser. Click **Open on mobile** for a QR code to preview it on your phone. You can also switch the simulator type to **iOS (beta)**.
+- **Mobile app** (existing Expo projects): runs in the browser. Click **Open on mobile** for a QR code to preview it on your phone. You can also switch the simulator type to **iOS (beta)**.
 - **iOS app**: a live stream of an iOS Simulator in the cloud. See [How the Preview Works](/getting-started/native-ios-apps#how-the-preview-works).
 
 Use the tab bar to switch between **Preview** and **Code**, or open tools like **API**, **Env Var**, **Database**, and **Logs**. The **API** tab is where you add [integrations](/integrations/index).
@@ -75,7 +77,7 @@ The button in the top right depends on the project type:
 | Project type | Button | What's inside |
 |---|---|---|
 | **iOS app** | **Publish** | **Install** on your iPhone, or **Publish to App Store** |
-| **Mobile app** | **Deploy** | **Submit to App Store**, and deploy your backend if your app has one |
+| **Mobile app** (existing Expo projects) | **Deploy** | **Submit to App Store**, and deploy your backend if your app has one |
 | **Web app** | **Deploy** | Put your app online at a live URL |
 
 <Frame caption="Publish menu for an iOS app">
