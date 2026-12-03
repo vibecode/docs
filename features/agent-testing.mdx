@@ -5,7 +5,7 @@ description: "The agent tests the app it just built, fixes what it finds, and le
 
 When the agent changes how your app looks or works, it tests the change itself. It opens your app, clicks or taps through what it just built, checks that it works, and fixes what it finds before it finishes.
 
-This is on for every **Web app** and **Mobile app** project. There's nothing to set up. Native iOS apps get their own version, covered [below](#native-ios-apps).
+This is on for every website. There's nothing to set up. iPhone apps get their own version, covered [below](#native-ios-apps).
 
 <Frame caption="Real recording: the agent adds tasks, completes one, and checks the Done tab in its live view">
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" style={{ maxWidth: "460px" }} poster="/images/videos/agent-testing-web-poster.jpg" src="/images/videos/agent-testing-web.mp4" />
@@ -21,8 +21,8 @@ The agent tests after any change to your app's screens or behavior. Code that co
 
 While the agent tests, its browser appears right in your preview with an **Agent is testing your app** badge. When it's done, your normal preview comes back.
 
-- **Web app:** the agent's browser fills the preview frame. The preview toolbar hides until the agent is done.
-- **Mobile app:** the agent's browser shows inside the phone frame. If you have **iOS (beta)** selected in the preview, the agent tests on the iOS simulator instead.
+- **Website:** the agent's browser fills the preview frame. The preview toolbar hides until the agent is done.
+- **Existing Expo projects:** the agent's browser shows inside the phone frame. If you have **iOS (beta)** selected in the preview, the agent tests on the iOS simulator instead.
 
 While the agent is testing, the preview picker stays where it is: "The agent is testing here. You can switch when it's done."
 
@@ -32,7 +32,7 @@ You can click and scroll in the live view. It's the same page the agent is using
 
 ### In the iPhone App
 
-In the Vibecode iPhone app, your preview stays on screen and usable while the agent works on a web or mobile app, instead of switching to a loading screen. On web app projects, you'll also see the agent testing in the preview, with the same badge.
+In the Vibecode iPhone app, your preview stays on screen and usable while the agent works on a website, instead of switching to a loading screen. On websites, you'll also see the agent testing in the preview, with the same badge.
 
 <Frame caption="In the iPhone app: the agent tests in your preview, then Vibecode tells you the app is ready">
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" style={{ maxWidth: "300px" }} poster="/images/videos/agent-testing-iphone-app-poster.jpg" src="/images/videos/agent-testing-iphone-app.mp4" />
@@ -40,7 +40,7 @@ In the Vibecode iPhone app, your preview stays on screen and usable while the ag
 
 ## What the Agent Can't Check
 
-For mobile apps, the agent tells you where it tested. The web version in the phone frame can't confirm native-only features such as the camera, haptics, push notifications, purchases, secure storage, native tab bars and pickers, or the keyboard moving your layout. The agent lists these as not verified, so check them on your phone.
+For existing Expo projects, the agent tells you where it tested. The web version in the phone frame can't confirm native-only features such as the camera, haptics, push notifications, purchases, secure storage, native tab bars and pickers, or the keyboard moving your layout. The agent lists these as not verified, so check them on your phone.
 
 ## Native iOS Apps
 

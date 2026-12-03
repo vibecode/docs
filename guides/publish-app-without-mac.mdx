@@ -5,7 +5,7 @@ description: "You can publish an iPhone app without owning a Mac by building it 
 keywords: ["publish app to app store without mac", "how to publish an app on the app store without a mac", "build ios app without mac", "upload app to app store from windows", "ios app without xcode"]
 ---
 
-**Yes, you can publish an iPhone app to the App Store without owning a Mac. Apple's tools that build and sign iOS apps (Xcode) only run on macOS, so the build has to happen on a Mac somewhere, but it can be a cloud Mac that someone else runs.** Vibecode builds native Swift apps on its own cloud Macs and React Native apps in Expo's cloud, then uploads them to App Store Connect, so you can do everything from a browser on Windows, Linux, or a Chromebook. You still need a paid Apple Developer account ($99/year).
+**Yes, you can publish an iPhone app to the App Store without owning a Mac. Apple's tools that build and sign iOS apps (Xcode) only run on macOS, so the build has to happen on a Mac somewhere, but it can be a cloud Mac that someone else runs.** Vibecode builds native Swift apps on its own cloud Macs, then uploads them to App Store Connect, so you can do everything from a browser on Windows, Linux, or a Chromebook. You still need a paid Apple Developer account ($99/year).
 
 Still building the app? Read [how to build an iPhone app without a Mac](https://www.vibecodeapp.com/blog/how-to-make-an-iphone-app-on-windows). We built one on a Windows PC, in Edge.
 
@@ -13,7 +13,7 @@ Still building the app? Read [how to build an iPhone app without a Mac](https://
 
 | Option | How it works | Coding needed? | Best for |
 |---|---|---|---|
-| **Vibecode** | Describe the app; Vibecode builds native Swift apps on its cloud Macs (or React Native apps through Expo), signs them with your Apple account, uploads, and submits them | No | Non-developers and anyone who wants the whole path handled |
+| **Vibecode** | Describe the app; Vibecode builds native Swift apps on its cloud Macs, signs them with your Apple account, uploads, and submits them | No | Non-developers and anyone who wants the whole path handled |
 | **Expo EAS Build and Submit** | Run `eas build --platform ios` and `eas submit --platform ios` from any computer; Expo builds on its Macs and uploads to App Store Connect | Yes (React Native) | Developers with a React Native app |
 | **Cloud CI with Mac runners** | Services such as Codemagic, Bitrise, or GitHub Actions build and upload your app on hosted Macs | Yes | Teams with an existing Swift, Flutter, or React Native codebase |
 | **Rent a cloud Mac** | Remote into a hosted Mac (for example MacinCloud or AWS EC2 Mac) and use Xcode like you would on your own ([our run from Windows 11](https://www.vibecodeapp.com/blog/xcode-for-windows#how-to-use-xcode-on-windows-with-a-cloud-mac-step-by-step)) | Yes | Developers who need full Xcode |
@@ -59,13 +59,9 @@ On an Android phone? See [How to make an iPhone app on Android](https://www.vibe
 
 Step-by-step: [Native iOS Apps: Publish to the App Store](/getting-started/native-ios-apps#publish-to-the-app-store).
 
-### React Native app (iPhone and Android)
+### Existing Expo (React Native) project
 
-1. Build the app in a **Mobile app** project
-2. Click **Deploy → Submit to App Store**. Vibecode prepares the app, and Expo Launch builds it in Expo's cloud and uploads it to App Store Connect.
-3. Complete your listing in App Store Connect and submit the build for review
-
-Step-by-step: [Publish a Mobile (React Native) App](/getting-started/deploy-app-store#publish-a-mobile-react-native-app).
+Have an older Expo project in Vibecode? It publishes through Expo Launch, which builds in Expo's cloud. Step-by-step: [Publish an existing Expo project](/getting-started/deploy-app-store#publish-an-existing-expo-react-native-project).
 
 ## What You Can Do Without a Mac (and How)
 
@@ -75,7 +71,7 @@ Step-by-step: [Publish a Mobile (React Native) App](/getting-started/deploy-app-
 | Run and test it | iOS Simulator in Xcode | Cloud iOS Simulator streamed to your browser |
 | Test on a real iPhone | Xcode device install | **Publish → Install** with a QR code, or [TestFlight](/guides/testflight) |
 | Sign the app | Xcode signing, certificates, profiles | Vibecode signs with your Apple Developer account |
-| Upload the build | Xcode Organizer or Transporter | Vibecode (iOS apps) or Expo Launch (Mobile apps) |
+| Upload the build | Xcode Organizer or Transporter | Vibecode |
 | Take App Store screenshots | Simulator screenshots | The agent can capture them on your first publish, or upload your own in App Store Connect |
 | Fill in the listing and submit | App Store Connect (website) | Vibecode updates the listing and submits iOS apps; App Store Connect works in any browser |
 

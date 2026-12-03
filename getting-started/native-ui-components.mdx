@@ -1,19 +1,17 @@
 ---
 title: "Native iOS UI Components"
-description: "Easy-to-copy prompts for implementing native iOS UI patterns in your Vibecode apps"
+description: "Easy-to-copy prompts for native iOS UI patterns in your Vibecode iPhone app (Swift and SwiftUI)"
 ---
 
-Copy and paste these prompts directly into Vibecode to implement native iOS components.
+Copy and paste these prompts into your project chat to use native iOS components in your iPhone app. They're written for Swift and SwiftUI, which is what Vibecode iPhone apps use.
 
 ## Large Header Titles
 
 <CodeGroup>
 ```text Prompt
-We want a large header title on the screen. 
+We want a large header title on this screen.
 
-Using a React Navigation Native Stack navigator, set `headerLargeTitle: true` and `headerTransparent: true` in screen options. 
-
-In the screen component, use a `ScrollView` as the outermost component with `style={{ flex: 1 }}` and `contentInsetAdjustmentBehavior="automatic"`.
+Put the screen in a `NavigationStack`, set `.navigationTitle(...)` and `.navigationBarTitleDisplayMode(.large)`. Use a `List` or `ScrollView` for the content so the title shrinks into the bar when the user scrolls.
 ```
 </CodeGroup>
 
@@ -21,9 +19,7 @@ In the screen component, use a `ScrollView` as the outermost component with `sty
 
 <CodeGroup>
 ```text Prompt
-Use Zeego ContextMenu; open on long-press; map items/submenus with native look (no custom styling). 
-
-Here are the docs: https://zeego.dev/components/context-menu
+Add a native context menu that opens on long-press, using SwiftUI's `.contextMenu`. Use `Button` items with SF Symbols, a `Menu` for submenus, and `Button(role: .destructive)` for delete. No custom styling.
 ```
 </CodeGroup>
 
@@ -31,9 +27,7 @@ Here are the docs: https://zeego.dev/components/context-menu
 
 <CodeGroup>
 ```text Prompt
-Use react-native-bottom-tabs and @bottom-tabs/react-navigation package to implement Native bottom tabs. 
-
-Here are the docs: https://incubator.callstack.com/react-native-bottom-tabs/docs/guides/usage-with-react-navigation
+Use a native SwiftUI `TabView` with `Tab` items and SF Symbols for the bottom tabs, so iOS draws the Liquid Glass tab bar. Don't build a custom tab bar. Add `.tabBarMinimizeBehavior(.onScrollDown)` so the bar shrinks while scrolling.
 ```
 </CodeGroup>
 
@@ -41,9 +35,7 @@ Here are the docs: https://incubator.callstack.com/react-native-bottom-tabs/docs
 
 <CodeGroup>
 ```text Prompt
-Use the @gorhom/bottom-sheet; define snap points, backdrop, and enablePanDownToClose for iOS feel. 
-
-Make multiple snap points including a full screen version of the bottom sheet.
+Show this as a native SwiftUI `.sheet` with `.presentationDetents([.medium, .large])` and `.presentationDragIndicator(.visible)`, so it opens at half height, can be dragged to full screen, and closes with a swipe down.
 ```
 </CodeGroup>
 
@@ -51,7 +43,7 @@ Make multiple snap points including a full screen version of the bottom sheet.
 
 <CodeGroup>
 ```text Prompt
-Use the native iOS style switch component. You can import this from "react-native"
+Use a native SwiftUI `Toggle` with the default iOS switch style for this setting.
 ```
 </CodeGroup>
 
@@ -59,9 +51,7 @@ Use the native iOS style switch component. You can import this from "react-nativ
 
 <CodeGroup>
 ```text Prompt
-Use @react-native-community/datetimepicker; present mode="date" / "time" and handle onChange inline/modal on iOS. 
-
-Make sure to make the text color black or some other color based on the background. Most backgrounds are white.
+Use a native SwiftUI `DatePicker`. Use `displayedComponents: .date` for dates and `.hourAndMinute` for times, with the `.compact` style inline and `.graphical` when it opens in a sheet.
 ```
 </CodeGroup>
 
@@ -77,7 +67,7 @@ Use Vibecode app's built-in [Haptics feature](/features/haptics) to add tactile 
 
 <CodeGroup>
 ```text Prompt
-Use @react-native-segmented-control/segmented-control; control via selectedIndex + onChange to switch views.
+Use a SwiftUI `Picker` with `.pickerStyle(.segmented)` to switch between these views.
 ```
 </CodeGroup>
 
@@ -85,18 +75,41 @@ Use @react-native-segmented-control/segmented-control; control via selectedIndex
 
 <CodeGroup>
 ```text Prompt
-Build list rows with RNGH Swipeable/Reanimated; render renderRightActions with a Delete action and commit on full swipe.
+Show the items in a SwiftUI `List` and add `.swipeActions(edge: .trailing, allowsFullSwipe: true)` with a `Button(role: .destructive)` that deletes the row. A full swipe deletes it.
 ```
 </CodeGroup>
+
+## Existing Expo Projects
+
+<Note>For existing Expo (React Native) projects only. New projects are a website and a native iPhone app. See [Existing Expo projects](/guides/existing-expo-projects).</Note>
+
+<AccordionGroup>
+  <Accordion title="React Native prompts for the same components">
+    **Large header titles:** "Using a React Navigation Native Stack navigator, set `headerLargeTitle: true` and `headerTransparent: true` in screen options. In the screen component, use a `ScrollView` as the outermost component with `style={{ flex: 1 }}` and `contentInsetAdjustmentBehavior="automatic"`."
+
+    **Context menu:** "Use Zeego ContextMenu; open on long-press; map items/submenus with native look (no custom styling). Here are the docs: https://zeego.dev/components/context-menu"
+
+    **Liquid Glass bottom tabs:** "Use react-native-bottom-tabs and @bottom-tabs/react-navigation package to implement Native bottom tabs. Here are the docs: https://incubator.callstack.com/react-native-bottom-tabs/docs/guides/usage-with-react-navigation"
+
+    **Bottom sheets:** "Use the @gorhom/bottom-sheet; define snap points, backdrop, and enablePanDownToClose for iOS feel. Make multiple snap points including a full screen version of the bottom sheet."
+
+    **Switch:** "Use the native iOS style switch component. You can import this from "react-native""
+
+    **Date and time pickers:** "Use @react-native-community/datetimepicker; present mode="date" / "time" and handle onChange inline/modal on iOS. Make sure to make the text color black or some other color based on the background."
+
+    **Segmented control:** "Use @react-native-segmented-control/segmented-control; control via selectedIndex + onChange to switch views."
+
+    **Swipe to delete:** "Build list rows with RNGH Swipeable/Reanimated; render renderRightActions with a Delete action and commit on full swipe."
+  </Accordion>
+</AccordionGroup>
 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Web to Mobile" icon="arrows-rotate" href="/getting-started/web-to-mobile">
-    Convert a web app to mobile
+  <Card title="Website to iPhone App" icon="arrows-rotate" href="/getting-started/web-to-mobile">
+    Turn a website into an iPhone app
   </Card>
   <Card title="Haptics" icon="hand-pointer" href="/features/haptics">
     Add tactile feedback to your components
   </Card>
 </CardGroup>
-
