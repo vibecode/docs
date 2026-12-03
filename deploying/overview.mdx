@@ -3,33 +3,18 @@ title: "Choose Your Deployment Path"
 description: "Compare deployment options and pick the right one for your app"
 ---
 
-Vibecode gives you multiple ways to get your app into users' hands. Here's how to pick the right one.
+Vibecode gives you multiple ways to get your app into users' hands. A project can hold a website and an iPhone app, and each has its own ways to go live. When a project has both, use the **Website** / **iOS** switch at the top of the workspace to pick one. Here's how to pick the right path.
 
 ## Deployment Options at a Glance
 
-| | Share Link | Web Deploy | Install on iPhone | App Store |
-|---|---|---|---|---|
-| **Best for** | Sharing with friends, demos, quick testing | Public websites and web apps | Running your native iOS app on your own iPhone | Wide distribution on iOS |
-| **Project types** | Mobile apps (React Native). Web apps share their Web Deploy URL instead | Web apps, and backends for any app | iOS apps (native Swift) | Mobile apps and iOS apps |
-| **Setup time** | Instant | ~2 minutes | ~10 minutes the first time | 15-30 minutes + Apple review |
-| **Requires** | Any Vibecode plan | Any plan, but billable cloud deployments may require a payment method | Apple Developer ($99/yr) and your Apple ID (or an App Store Connect API key) | Apple Developer ($99/yr), plus an Expo account (Mobile apps) or your Apple ID (iOS apps). Deployment billing coverage applies if your app needs a deployed cloud backend |
-| **How users access** | Tap a link — no install needed | Visit a URL in any browser | Install link on your registered iPhone | Download from the App Store |
-| **Updates** | Automatic | Redeploy in one click | Build and install again | Submit new build + Apple review |
-
-## Share Link — Share Instantly
-
-A published share link lets anyone try your app by opening a link. No App Store release is required. This is the fastest way to share what you've built.
-
-**Use sharing when:**
-- You want to share your app with friends or testers
-- You're demoing your app
-- You want instant access without friction
-
-Building a web app? Share it by [deploying it](/deploying/guide) and sending the `yourapp.vibecode.run` URL (or your custom domain).
-
-<Card title="How to Share Your App" icon="share" href="/getting-started/sharing-app">
-  Publish your app and share the link
-</Card>
+| | Web Deploy | Install on iPhone | App Store |
+|---|---|---|---|
+| **Best for** | Public websites and web apps, and sharing a link | Running your iPhone app on your own iPhone | Wide distribution on iOS |
+| **Which app** | Website, and the backend for both apps | iPhone app | iPhone app |
+| **Setup time** | ~2 minutes | ~10 minutes the first time | 15-30 minutes + Apple review |
+| **Requires** | Any plan, but billable cloud deployments may require a payment method | Apple Developer ($99/yr) and your Apple ID (or an App Store Connect API key) | Apple Developer ($99/yr) and your Apple ID. Deployment billing coverage applies if your app needs a deployed cloud backend |
+| **How users access** | Visit a URL in any browser | Install link on your registered iPhone | Download from the App Store |
+| **Updates** | Redeploy in one click | Build and install again | Submit new build + Apple review |
 
 ## Web Deploy — Put Your App Online
 
@@ -37,16 +22,17 @@ Deploy your app (or just the backend) to a public URL. Your app gets a `yourapp.
 
 **Use Web Deploy when:**
 - You're building a web app or website
-- You need a live backend for your mobile app
+- You need a live backend for your iPhone app
+- You want to share a link with friends or testers
 - You want a public URL anyone can visit
 
 <Card title="Web Deployment Guide" icon="globe" href="/deploying/guide">
   Step-by-step deployment walkthrough
 </Card>
 
-## Install on iPhone — Native iOS Apps
+## Install on iPhone — Your iPhone App
 
-For native Swift projects, Vibecode builds your app, signs it with your Apple Developer account, and gives you a link to install it on your registered iPhone. Share links don't apply to native iOS apps, since they have no web URL.
+For the iPhone app, Vibecode builds your app, signs it with your Apple Developer account, and gives you a link to install it on your registered iPhone. Share links don't apply to iPhone apps, since they have no web URL.
 
 <Card title="Install on Your iPhone" icon="mobile" href="/guides/install-swift-app-on-iphone">
   Put your Swift app on your iPhone in 30 seconds, no TestFlight needed
@@ -54,7 +40,7 @@ For native Swift projects, Vibecode builds your app, signs it with your Apple De
 
 ## App Store — Publish to the World
 
-Submit your app to the Apple App Store for anyone to download. For Mobile (React Native) apps, Vibecode prepares the app and then uses Expo Launch to start the build and submission flow. For native iOS apps, Vibecode builds, signs, and uploads the app to Apple directly, with no Expo account needed.
+Submit your iPhone app to the Apple App Store for anyone to download. Vibecode builds, signs, and uploads the app to Apple directly. Existing Expo (React Native) projects use Expo Launch instead: see [Existing Expo projects](/guides/existing-expo-projects).
 
 **Use App Store when:**
 - You want your app available to the public on iOS
@@ -63,17 +49,16 @@ Submit your app to the Apple App Store for anyone to download. For Mobile (React
 
 **Requirements:**
 - [Apple Developer Program](https://developer.apple.com/programs/) membership ($99/year)
-- Mobile apps: an [Expo account](https://expo.dev/signup) (free)
-- iOS apps: your Apple ID, or an App Store Connect API key ([see the native iOS guide](/getting-started/native-ios-apps#publish-to-the-app-store))
+- Your Apple ID, or an App Store Connect API key ([see the native iOS guide](/getting-started/native-ios-apps#publish-to-the-app-store))
 - If your app needs a deployed cloud backend beyond your included allowance, add a payment method for deployment billing
 
 <Card title="Deploy to App Store" icon="apple" href="/getting-started/deploy-app-store">
   Full App Store submission guide
 </Card>
 
-## Not Sure? Start with Sharing
+## Not Sure? Start Small
 
-Sharing requires the least setup and is the fastest way to get feedback. Start there, then move to Web Deploy or App Store when you're ready.
+Deploy your website or install the iPhone app on your own phone first. They need the least setup and are the fastest way to get feedback. Move to the App Store when you're ready.
 
 <CardGroup cols={2}>
   <Card title="Plans & Credits" icon="credit-card" href="/getting-started/plans-and-credits">
