@@ -5,7 +5,7 @@ description: "The agent tests the app it just built, fixes what it finds, and le
 
 When the agent changes how your app looks or works, it tests the change itself. It opens your app, clicks or taps through what it just built, checks that it works, and fixes what it finds before it finishes.
 
-This is on for every **Web app** and **Mobile app** project. There's nothing to set up. Native iOS apps get their own version, covered [below](#native-ios-apps).
+This is on for every **Web app** project and every existing **Mobile app** (Expo) project. There's nothing to set up. Native iOS apps get their own version, covered [below](#native-ios-apps).
 
 <Frame caption="Real recording: the agent adds tasks, completes one, and checks the Done tab in its live view">
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" style={{ maxWidth: "460px" }} poster="/images/videos/agent-testing-web-poster.jpg" src="/images/videos/agent-testing-web.mp4" />
@@ -22,7 +22,7 @@ The agent tests after any change to your app's screens or behavior. Code that co
 While the agent tests, its browser appears right in your preview with an **Agent is testing your app** badge. When it's done, your normal preview comes back.
 
 - **Web app:** the agent's browser fills the preview frame. The preview toolbar hides until the agent is done.
-- **Mobile app:** the agent's browser shows inside the phone frame. If you have **iOS (beta)** selected in the preview, the agent tests on the iOS simulator instead.
+- **Mobile app (existing Expo projects):** the agent's browser shows inside the phone frame. If you have **iOS (beta)** selected in the preview, the agent tests on the iOS simulator instead.
 
 While the agent is testing, the preview picker stays where it is: "The agent is testing here. You can switch when it's done."
 

@@ -6,12 +6,12 @@ keywords: ["how to publish an app to the app store", "how to put an app on the a
 ---
 
 <Tip>
-**TL;DR:** Yes, AI can build an app and publish it to the App Store, and Vibecode does both. Its agent writes your iPhone app in Swift, and Vibecode builds it, signs it with your Apple Developer account, uploads it and submits it for Apple's review. React Native apps go through Expo Launch, and you submit those in App Store Connect.
+**TL;DR:** Yes, AI can build an app and publish it to the App Store, and Vibecode does both. Its agent writes your iPhone app in Swift, and Vibecode builds it, signs it with your Apple Developer account, uploads it and submits it for Apple's review. Existing React Native (Expo) projects go through Expo Launch, and you submit those in App Store Connect.
 
 Here's how to publish an app on the App Store with Vibecode, no Mac needed: click **Publish → Publish to App Store**, confirm the bundle ID and send the request Vibecode writes in your chat. You need Apple's Developer Program ([$99 a year](https://developer.apple.com/programs/enroll/)) and a Vibecode Plus plan or higher. In our test on October 29, 2026, the agent had done everything it could 27 minutes after we pressed Send. The rest waited on a phone number for Apple's reviewers and one Apple ID sign-in, which a new app's first release needs. For a different app on October 27, the release build, upload and submission took under 5 minutes. Apple then reviews 90% of submissions within 48 hours ([Apple](https://developer.apple.com/distribute/app-review/)).
 </Tip>
 
-**To publish an app on the App Store you need four things: a paid [Apple Developer Program membership ($99/year)](https://developer.apple.com/programs/enroll/), a signed build of your app uploaded to App Store Connect, a complete App Store listing (name, description, screenshots, privacy policy, and privacy details), and approval from [Apple's App Review](https://developer.apple.com/distribute/app-review/), which finishes 90% of submissions in under 48 hours.** With Vibecode you don't need a Mac or Xcode. For a native Swift **iOS app**, click **Publish → Publish to App Store**: Vibecode builds, signs, uploads, and submits the app for review. For a React Native **Mobile app**, click **Deploy → Submit to App Store**: Vibecode prepares the app, Expo Launch builds and uploads it, and you submit it for review in App Store Connect.
+**To publish an app on the App Store you need four things: a paid [Apple Developer Program membership ($99/year)](https://developer.apple.com/programs/enroll/), a signed build of your app uploaded to App Store Connect, a complete App Store listing (name, description, screenshots, privacy policy, and privacy details), and approval from [Apple's App Review](https://developer.apple.com/distribute/app-review/), which finishes 90% of submissions in under 48 hours.** With Vibecode you don't need a Mac or Xcode. For a native Swift **iOS app**, click **Publish → Publish to App Store**: Vibecode builds, signs, uploads, and submits the app for review. For an existing React Native **Mobile app** (Expo) project, click **Deploy → Submit to App Store**: Vibecode prepares the app, Expo Launch builds and uploads it, and you submit it for review in App Store Connect.
 
 Still building the app itself? [How to make an app](https://www.vibecodeapp.com/blog/how-to-make-an-app) covers the steps before this one, from the first prompt to testing on your phone.
 
@@ -37,7 +37,7 @@ Every route to the App Store needs Apple's Developer Program, at $99 a year ([Ap
 | App builder | Who submits for review | Who builds and uploads |
 |---|---|---|
 | [Vibecode, iOS app](#publish-a-native-ios-swift-app) | Vibecode, after one Apple ID sign-in on a new app's first release | Vibecode builds your Swift app on its cloud Macs, signs it with your Apple Developer account and uploads it |
-| [Vibecode, Mobile app](#publish-a-mobile-react-native-app) | You, in App Store Connect | Expo Launch builds your React Native app and uploads it |
+| [Vibecode, existing Mobile app (Expo) projects](#publish-a-mobile-react-native-app) | You, in App Store Connect | Expo Launch builds your React Native app and uploads it |
 | [Rork](https://docs.rork.com/store-guides/publish-app-store) | You finish the listing in App Store Connect and submit it there | Rork builds your Swift app on its own machines and uploads it ([Rork](https://docs.rork.com/iphone/rork-iphone)) |
 | [Replit](https://docs.replit.com/build/mobile-upload-ios) | You click **Add for Review** in App Store Connect ([Replit](https://docs.replit.com/build/mobile-publish-ios)) | Replit's Launch builds your Expo app on Expo's servers and uploads it |
 | [FlutterFlow](https://docs.flutterflow.io/deployment/apple-app-store-deployment/) | You click **Add for Review** in App Store Connect | FlutterFlow builds and uploads it, after you create the app in App Store Connect |
@@ -61,18 +61,18 @@ You'll need the following before submitting your app:
    - Sign in at [appstoreconnect.apple.com](https://appstoreconnect.apple.com/) and accept any pending agreements
    - Charging money? Also complete the **Paid Apps Agreement**, tax, and banking under **Business**
 3. **A Vibecode plan with App Store submission**: Plus or higher ([compare plans](https://www.vibecodeapp.com/pricing))
-4. **For Mobile app (React Native) projects:** a free [Expo account](https://expo.dev/signup). Vibecode uses Expo Launch to build and upload.
+4. **For existing Mobile app (React Native) projects:** a free [Expo account](https://expo.dev/signup). Vibecode uses Expo Launch to build and upload.
 5. **For iOS app (Swift) projects:** an [App Store Connect API key](https://appstoreconnect.apple.com/access/integrations/api) with the **Admin** role, or **App Manager** with access to Certificates, Identifiers & Profiles, which Vibecode uses to upload and submit. Sign in with your Apple ID and Vibecode creates the key for you. On a new app's first release, Vibecode also needs a current Apple ID sign-in, because the key can't create the app in App Store Connect or confirm its App Privacy answers. If you connected with an API key, or your last sign-in has expired, the agent sends you a link.
 6. **An Apple device for 2FA:** keep your iPhone, iPad, or Mac nearby for two-factor authentication codes
-7. **A privacy policy URL and a support URL.** Apple requires both for every app. For an **iOS app (Swift)**, Vibecode writes and hosts both pages when you publish, adds them to your listing and links the privacy policy inside the app. For a **Mobile app**, have your own ready.
+7. **A privacy policy URL and a support URL.** Apple requires both for every app. For an **iOS app (Swift)**, Vibecode writes and hosts both pages when you publish, adds them to your listing and links the privacy policy inside the app. For an existing **Mobile app** project, have your own ready.
 
 Your app is published under **your** Apple Developer account, so your name (or your company's legal name) appears as the seller on the App Store.
 
 ## iOS App or Mobile App: Which Steps to Follow
 
-Vibecode projects are one of three types. Two of them can go to the App Store, and they publish differently:
+New iPhone apps in Vibecode are native Swift **iOS app** projects. Vibecode no longer starts new React Native projects, but existing **Mobile app** (Expo) projects still publish, through a different flow:
 
-| | iOS app (native Swift) | Mobile app (React Native) |
+| | iOS app (native Swift) | Existing Mobile app (React Native) projects |
 |---|---|---|
 | **Code** | Swift and SwiftUI | React Native and Expo |
 | **Runs on** | iPhone and iPad | iOS and Android |
@@ -185,6 +185,8 @@ Vibecode builds iOS apps for iPhone and iPad. If your app supports iPad, Apple n
 From the moment we pressed Send, the agent had done everything it could on its own in 27 minutes, including the iPhone-only rebuild we asked for, and the rest waited on a phone number for Apple's reviewers and the account owner's Apple ID sign-in. The full steps for native projects are also in [Native iOS Apps: Publish to the App Store](/getting-started/native-ios-apps#publish-to-the-app-store). Want testers first? See [How to Use TestFlight](/guides/testflight). Haven't built your app yet? [Describe your app and Vibecode builds it](https://www.vibecodeapp.com/).
 
 ## Publish a Mobile (React Native) App
+
+<Note>This section is for existing **Mobile app** (React Native and Expo) projects only. New projects no longer start as Expo; new iPhone apps follow [Publish a Native iOS (Swift) App](#publish-a-native-ios-swift-app).</Note>
 
 Mobile app projects are built with Expo. Vibecode prepares the app, Expo Launch builds it in the cloud and uploads it to App Store Connect, and you submit it for review.
 
@@ -366,7 +368,7 @@ For Mobile app projects, run [Preflight](#run-preflight-first) before you submit
   </Accordion>
 
   <Accordion title="Can I publish from the Vibecode iPhone app?">
-    Yes. Open your project and tap **Publish** at the top. iOS app projects offer **Install** and the App Store; Mobile app projects open the same App Store submission steps as the web app.
+    Yes. Open your project and tap **Publish** at the top. iOS app projects offer **Install** and the App Store; existing Mobile app projects open the same App Store submission steps as the web app.
   </Accordion>
 
   <Accordion title="Did Apple remove Vibecode from the App Store?">
@@ -382,7 +384,7 @@ For Mobile app projects, run [Preflight](#run-preflight-first) before you submit
   </Accordion>
 
   <Accordion title="Can Vibecode publish to Google Play?">
-    Vibecode's built-in publishing flow is for the Apple App Store. Mobile app (React Native) projects also run on Android: on the Pro and Max plans you can [download the code](/getting-started/download-code) and publish it on Google Play with your own Play Console account ($25 one-time).
+    No. Vibecode's publishing flow is for the Apple App Store, and new projects are iPhone apps and web apps. If you have an existing Mobile app (React Native) project, on the Pro and Max plans you can [download its code](/getting-started/download-code) and publish it on Google Play yourself with your own Play Console account ($25 one-time).
   </Accordion>
 
   <Accordion title="What happens if Apple rejects my app?">

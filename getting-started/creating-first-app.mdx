@@ -1,19 +1,21 @@
 ---
 title: "Creating Your First App"
-description: "Build your first app with Vibecode: describe it in plain English and get a native Swift iPhone app, a React Native app for iOS and Android, or a web app, then publish it to the App Store."
+description: "Build your first app with Vibecode: describe it in plain English and get a native Swift iPhone app, a web app, or both in one project, then publish it to the App Store or the web."
 ---
 
-**Vibecode is an AI app builder: you describe an app in plain English and its agent builds it as a native Swift and SwiftUI app for iPhone and iPad, a React Native app for iPhone and Android, or a web app.** You watch it come together in a live preview, and when it's ready you publish it to the Apple App Store from the Vibecode web app with your own Apple Developer account. Your first app build on a new account is free.
+**Vibecode is an AI app builder: you describe an app in plain English and its agent builds it as a native Swift and SwiftUI app for iPhone and iPad, a web app, or both in one project.** You watch it come together in a live preview, and when it's ready you publish it to the Apple App Store from the Vibecode web app with your own Apple Developer account, or to the web. Your first app build on a new account is free.
 
 ## What Vibecode Builds
 
 | Project type | Language | Runs on | Publish to |
 |---|---|---|---|
 | **iOS app** | [Swift and SwiftUI](/getting-started/native-ios-apps) (native, not React Native) | iPhone and iPad | Apple App Store, or install on your own iPhone |
-| **Mobile app** | React Native and Expo (TypeScript) | iPhone and Android | Apple App Store (via Expo Launch), or share a link |
 | **Web app** | TypeScript | Any browser | A `yourapp.vibecode.run` URL or your own domain |
+| **Website & iOS** | Both of the above, in one project | iPhone, iPad, and any browser | Both of the above |
 
-You don't need a Mac, Xcode, or coding experience. Here's how to build your first one.
+Every new project can hold a website and an iPhone app, so you can start with one and ask the agent for the other later. You don't need a Mac, Xcode, or coding experience. Here's how to build your first one.
+
+<Note>Vibecode no longer starts new React Native (Expo) projects. If you already have a **Mobile app** (Expo) project, it still opens, edits, and publishes as before.</Note>
 
 ## Step 1: Sign Up and Create a Project
 
@@ -21,10 +23,10 @@ You don't need a Mac, Xcode, or coding experience. Here's how to build your firs
 2. Create an account with your email
 3. Tap **New project** in the iPhone app (or click **New app** on the web) and pick what you want to build:
    - **iOS app**: a [native Swift app](/getting-started/native-ios-apps) for iPhone and iPad
-   - **Mobile app**: a React Native app for iOS and Android
-   - **Web app**: a website or web app
+   - **Web app** (**Web project** in the iPhone app): a website or web app
+   - **Website & iOS**: a website and an iPhone app in one project
 
-   Not sure between iOS app and Mobile app? See [Swift vs React Native](/guides/swift-vs-react-native), or follow [How to Build an iPhone App with AI](/guides/build-iphone-app-with-ai) for the full walkthrough.
+   Building an iPhone app? Follow [How to Build an iPhone App with AI](/guides/build-iphone-app-with-ai) for the full walkthrough.
 
 ## Step 2: Describe Your App
 
@@ -43,7 +45,7 @@ Type a prompt that describes what you want your app to do. Be as detailed or as 
 ## Step 3: Generate and Test
 
 1. Send your prompt. Claude Code builds your app in real time, then [tests it on its own](/features/agent-testing) and fixes what it finds
-2. Test it in the built-in preview. Native iOS apps run in a cloud iOS Simulator streamed to your screen; Mobile apps can also run on your phone by scanning the QR code
+2. Test it in the built-in preview. Native iOS apps run in a cloud iOS Simulator streamed to your screen, and you can [install one on your own iPhone](/getting-started/native-ios-apps); web apps open in the browser preview
 3. Tell the AI what to change: "Make the header blue" or "Add a settings page"
 
 ## Tips for Better Results
@@ -63,15 +65,15 @@ Most AI-built apps end up looking the same. This video covers 9 ways to fix that
 
 <AccordionGroup>
   <Accordion title="What can I build with Vibecode?">
-    Three kinds of apps: native Swift and SwiftUI apps for iPhone and iPad (**iOS app**), React Native apps that run on iPhone and Android (**Mobile app**), and websites or web apps (**Web app**). You pick the type when you create a project.
+    Native Swift and SwiftUI apps for iPhone and iPad (**iOS app**), websites and web apps (**Web app**), or both in one project (**Website & iOS**). You pick what to start with when you create a project, and you can ask the agent for the other one later.
   </Accordion>
 
-  <Accordion title="Is Vibecode only for React Native apps?">
-    No. Vibecode builds native Swift and SwiftUI iPhone apps, React Native apps for iOS and Android, and web apps. Native iOS projects are standard Xcode projects with no React Native or web view. See [Native iOS Apps](/getting-started/native-ios-apps).
+  <Accordion title="Can I still build React Native apps?">
+    Not new ones. Vibecode builds native Swift and SwiftUI iPhone apps and web apps. Native iOS projects are standard Xcode projects with no React Native or web view. If you already have a **Mobile app** (React Native and Expo) project, it still opens, edits, and publishes as before. See [Native iOS Apps](/getting-started/native-ios-apps).
   </Accordion>
 
   <Accordion title="Can Vibecode publish my app to the App Store?">
-    Yes. On the web, click **Publish → Publish to App Store** (iOS apps) or **Deploy → Submit to App Store** (Mobile apps). In the Vibecode iPhone app, tap **Publish**. Vibecode builds and uploads the app with your Apple Developer account ($99/year from Apple). See [How to Publish an App to the App Store](/getting-started/deploy-app-store).
+    Yes. On the web, click **Publish → Publish to App Store**. In the Vibecode iPhone app, tap **Publish**. Vibecode builds and uploads the app with your Apple Developer account ($99/year from Apple). Existing Mobile app (Expo) projects use **Deploy → Submit to App Store**. See [How to Publish an App to the App Store](/getting-started/deploy-app-store).
   </Accordion>
 
   <Accordion title="Is Vibecode free?">

@@ -26,10 +26,10 @@ You can build and preview the whole app before you pay Apple anything. The Apple
 3. Choose **iOS app**: "Native apps for iPhone, iPhone Duo and iPad, ready for the App Store"
 
 <Frame caption="Pick iOS app for a native Swift app">
-  <img src="/images/screens/new-app-menu.png" alt="The New app menu with Mobile app, Web app, and iOS app" style={{ maxWidth: "285px" }} />
+  <img src="/images/screens/new-app-menu.png" alt="The New app menu with Web app, iOS app, and Website & iOS" style={{ maxWidth: "285px" }} />
 </Frame>
 
-Need the same app on Android? Choose **Mobile app** instead, which builds a React Native app for iPhone and Android. See [Swift vs React Native](/guides/swift-vs-react-native) if you're unsure.
+Want a website for the same app too? Choose **Website & iOS**, or ask the agent for the website later in the same project.
 
 ## Step 2: Describe Your App
 
@@ -96,7 +96,6 @@ Click **Publish → Publish to App Store**, confirm your bundle ID (for example 
 | Approach | What you do | Needs a Mac? | Native Swift? |
 |---|---|---|---|
 | **Vibecode (iOS app project)** | Describe the app; Vibecode builds, previews, installs, and publishes it | No | Yes |
-| **Vibecode (Mobile app project)** | Same, with one React Native codebase for iPhone and Android | No | No, React Native |
 | **ChatGPT or Claude chat + Xcode** | Ask for code, paste it into Xcode, fix build errors, run it yourself | Yes | Yes |
 | **Claude Code or Cursor + Xcode** | An AI agent edits your project; you run Xcode, signing, and App Store Connect | Yes | Yes |
 | **AI website builders** | Generate a web app, then wrap it as an app | No | No, and wrapped websites are often [rejected by Apple](/getting-started/web-to-mobile) |
@@ -131,7 +130,7 @@ Chat assistants and coding agents can write Swift, but on your own computer you 
   </Accordion>
 
   <Accordion title="Is the app native or a web view?">
-    An **iOS app** project is native Swift and SwiftUI, a standard Xcode project with no web view or React Native. A **Mobile app** project is React Native, which also renders native components and runs on Android too.
+    An **iOS app** project is native Swift and SwiftUI, a standard Xcode project with no web view or React Native.
   </Accordion>
 
   <Accordion title="Do I own the app and the code?">
