@@ -1,13 +1,30 @@
 ---
-title: "How to Use TestFlight: Upload a Build and Invite Beta Testers"
-sidebarTitle: "TestFlight Beta Testing"
-description: "TestFlight is Apple's free beta testing service. Upload a build to App Store Connect, add up to 100 internal or 10,000 external testers, and share a public link. Step-by-step, including how to get a Vibecode app into TestFlight without a Mac."
-keywords: ["testflight", "how to use testflight", "how to upload app to testflight", "testflight beta testing", "testflight public link", "testflight external testers"]
+title: "What Is TestFlight? How to Send Your App to Testers (2026)"
+sidebarTitle: "TestFlight"
+description: "TestFlight is Apple's free app for testing iPhone apps before launch. How it works and how to send your app to up to 10,000 testers, no Mac needed."
+keywords: ["testflight", "what is testflight", "how to use testflight", "how to upload app to testflight", "testflight beta testing", "testflight public link", "testflight external testers", "how to add testers to testflight", "how to join testflight"]
 ---
 
-**TestFlight is Apple's free service for testing beta versions of your iPhone app before it's on the App Store. You upload a build to App Store Connect, add testers, and they install it with the TestFlight app.** You can invite up to 100 internal testers (members of your App Store Connect team) and up to 10,000 external testers by email or a public link. The first build you share with external testers is checked by App Review first, and each build can be tested for up to 90 days. With Vibecode, every build it uploads to App Store Connect is ready for TestFlight, no Mac or Xcode needed.
+<Tip>
+**TL;DR:** TestFlight is Apple's free app for testing an iPhone app before it's on the App Store. You upload a build, invite up to 10,000 people by email or a public link, and they install it from the TestFlight app. It needs Apple's $99 a year developer account. Vibecode uploads the build for you, so you don't need a Mac.
+</Tip>
+
+## What Is TestFlight?
+
+**[TestFlight](https://developer.apple.com/testflight/) is how real people try your iPhone app before the public can download it.** Your team tests right away, and the first build you share outside it gets a quick check from App Review. Each build works for 90 days.
+
+With Vibecode, every build it uploads to App Store Connect is ready for TestFlight, no Mac or Xcode needed.
 
 <Tip>Just want your Vibecode Swift app on your own iPhone? Skip TestFlight: [install it in 30 seconds](/guides/install-swift-app-on-iphone) with a QR code.</Tip>
+
+### How to Join a TestFlight Beta (for Your Testers)
+
+1. They get your email invite or tap your public link
+2. They install the free [TestFlight app](https://apps.apple.com/app/testflight/id899247664) from the App Store
+3. They tap **Accept**, then **Install**, and your app appears on their home screen with an orange dot
+4. When you add a new build to their group, they get a notification and can update in TestFlight
+
+They don't need a developer account, and you don't need their device IDs.
 
 ## TestFlight at a Glance
 
@@ -20,14 +37,18 @@ keywords: ["testflight", "how to use testflight", "how to upload app to testflig
 | **Build availability** | 90 days per build | 90 days per build |
 | **Cost** | Free, with an Apple Developer Program membership | Free, with an Apple Developer Program membership |
 
-Testers install the free **TestFlight** app on their iPhone or iPad, then accept your invite. You don't need their device IDs.
+## How to Use TestFlight to Send Your App to Testers
 
-## Step 1: Get a Build into App Store Connect
+The short version: get a build into App Store Connect, make a tester group, and share the invite or public link. Here's each step.
+
+### Step 1: Get a Build into App Store Connect
 
 TestFlight uses the builds you upload to App Store Connect. To get one there with Vibecode:
 
 - **iOS app (Swift) projects:** ask the agent in chat to "upload this build to TestFlight." Every build Vibecode uploads when you **Publish → Publish to App Store** also lands in App Store Connect. See [Native iOS Apps](/getting-started/native-ios-apps#publish-to-the-app-store).
 - **Existing Mobile app (React Native) projects:** use **Deploy → Submit to App Store**. Expo Launch builds the app and uploads it to App Store Connect, where it's available in TestFlight. See [Publish a Mobile App](/getting-started/deploy-app-store#publish-a-mobile-react-native-app).
+
+![The Publish menu in a Vibecode iOS project, with Install and Publish to App Store](/images/screens/publish-menu-ios.png)
 
 Building yourself? Upload from Xcode (**Product → Archive**, then **Distribute App**) or with Expo's `eas submit --platform ios`.
 
@@ -35,31 +56,38 @@ After an upload, Apple processes the build. It shows up under the **TestFlight**
 
 <Tip>If the build shows **Missing Compliance**, click it and answer the export compliance question about encryption. Most apps that only use standard HTTPS qualify for an exemption, but check Apple's guidance for your app.</Tip>
 
-## Step 2: Add Internal Testers
+### Step 2: Add Internal Testers
 
 1. Open [App Store Connect](https://appstoreconnect.apple.com/) → **Apps** → your app → **TestFlight**
 2. Next to **Internal Testing**, click **+** to create a group
 3. Add testers from your App Store Connect users. Not on your team yet? Invite them under **Users and Access** first.
 4. Select the build to test. Internal testers can get new builds automatically.
 
-Each tester gets an email invite. They open it on their iPhone, install TestFlight, and tap **Accept** and then **Install**.
+Each tester gets an email invite.
 
-## Step 3: Add External Testers or a Public Link
+### Step 3: Add External Testers or a Public Link
 
 1. In the **TestFlight** tab, open **Test Information** and add a beta app description, a feedback email, and Beta App Review contact details. If your app needs a login, add a demo account.
 2. Next to **External Testing**, click **+** to create a group
-3. Add a build to the group. The first build is sent to App Review automatically; testing starts once it's approved.
-4. Add testers by email, or turn on a **public link** and share it anywhere: your website, social media, or a newsletter. You can set criteria such as device type and iOS version, and limit how many people can join.
+3. Add a build, say what testers should try in **What to Test**, and click **Submit Review**. Testing starts once App Review approves it. Later builds for the same version may not need a full review.
+4. Add testers by email, or turn on a **public link** (below)
 
-Later builds for the same app may not need a full review.
+#### How to Make a TestFlight Public Link
 
-## Step 4: Collect Feedback
+1. Open your external group in the **TestFlight** tab
+2. Click **Create Public Link**, then choose **Open to Anyone**, or **Filter by Criteria** to limit it by device and iOS version
+3. Optionally set a **Tester Limit**, from 1 to 10,000, and copy the link
+4. Share it anywhere: your website, social posts, or a newsletter
+
+Anyone who taps it on an iPhone is sent to TestFlight to accept and install your beta.
+
+### Step 4: Collect Feedback
 
 Testers can take a screenshot inside your app, mark it up, and send it as feedback, or send feedback from the TestFlight app. Crash reports are collected automatically. You'll find all of it under **TestFlight → Feedback** in App Store Connect.
 
 In Vibecode, paste feedback or a crash description into your project chat and ask the agent to fix it, then upload a new build. Testers get the update in TestFlight.
 
-## Step 5: Release to the App Store
+### Step 5: Release to the App Store
 
 When a build is ready, submit it for App Review from App Store Connect, or publish from Vibecode. The [App Store review guidelines checklist](/guides/app-store-review-guidelines) helps you avoid common rejections. Testers who installed the beta can keep testing until the build expires.
 
@@ -73,6 +101,14 @@ When a build is ready, submit it for App Review from App Store Connect, or publi
 ## Frequently Asked Questions
 
 <AccordionGroup>
+  <Accordion title="What is TestFlight used for?">
+    Testing an iPhone or iPad app with real people before it's on the App Store. Testers install your beta build, use it, and send screenshots and crash reports back to you.
+  </Accordion>
+
+  <Accordion title="How do I join a TestFlight beta?">
+    Install the free TestFlight app from the App Store, then open the invite email or public link on your iPhone. Tap Accept, then Install.
+  </Accordion>
+
   <Accordion title="Is TestFlight free?">
     Yes. TestFlight is included with the Apple Developer Program membership ($99/year), which you need to upload builds at all. Testers pay nothing.
   </Accordion>
@@ -101,7 +137,7 @@ When a build is ready, submit it for App Review from App Store Connect, or publi
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Publish to the App Store" icon="apple" href="/getting-started/deploy-app-store">
+  <Card title="How to Publish an App on the App Store" icon="apple" href="https://www.vibecodeapp.com/blog/how-to-publish-an-app-on-the-app-store">
     Ship the version your testers approved
   </Card>
   <Card title="Apple Developer Account" icon="id-card" href="/guides/apple-developer-account">
