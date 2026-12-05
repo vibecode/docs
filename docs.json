@@ -176,7 +176,7 @@
             "pages": ["deploying/guide", "deploying/custom-domain"]
           },
           {
-            "group": "Mobile Apps",
+            "group": "iPhone Apps",
             "pages": [
               "getting-started/sharing-app",
               "getting-started/home-screen-widgets",

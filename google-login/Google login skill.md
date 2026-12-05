@@ -3,6 +3,8 @@ name: google-login
 description: Set up Google OAuth sign-in with Better Auth and Expo. Use when the user needs to add Google login, Google Sign-In, social login, or "set up Google login like this". Triggers include "add Google login", "Google Sign-In", "social login", "set up Google login like this" after GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are in the backend environment variables.
 ---
 
+> This skill is for existing **Mobile app** (React Native and Expo) projects only. New projects no longer start as Expo. For an iOS app or web app, see [Google Sign-In Setup](/google-login/setup).
+
 # Google Login with Better Auth
 
 Use this skill when the user wants Google Sign-In and has already added `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to the backend ENV. Implement the following exactly. Use the scheme `vibecode` for testing inside the Vibecode app.
