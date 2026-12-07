@@ -28,6 +28,7 @@
               "getting-started/native-ios-apps",
               "guides/install-swift-app-on-iphone",
               "guides/build-iphone-app-with-ai",
+              "guides/swift-vs-react-native",
               "getting-started/web-to-mobile"
             ]
           },
@@ -187,7 +188,6 @@
                   "guides/apple-developer-account",
                   "guides/publish-app-without-mac",
                   "guides/testflight",
-                  "guides/app-store-review-time",
                   "guides/app-store-review-guidelines"
                 ]
               }
@@ -268,10 +268,6 @@
     ]
   },
   "redirects": [
-    {
-      "source": "/guides/swift-vs-react-native",
-      "destination": "/getting-started/multi-app-projects"
-    },
     {
       "source": "/introduction/:slug*",
       "destination": "/getting-started/:slug*"

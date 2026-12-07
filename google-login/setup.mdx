@@ -5,11 +5,7 @@ description: "Learn how to integrate Google Sign-In with your Vibecode app using
 
 > Learn how to integrate Google Sign-In with your Vibecode app using Better Auth.
 
-<Info>
-  **Building a website?** You can skip this whole guide. Ask the agent to "Add Continue with Google to the sign-in page." Vibecode runs Google sign-in for websites with its own Google client, so you don't need a Google Cloud project or keys.
-
-  Steps 1 to 10 below are for the iPhone app and for existing Expo (React Native) projects. Step 11 has a prompt for each.
-</Info>
+<Note>This guide is for existing **Mobile app** (React Native and Expo) projects only; its code uses Expo. New projects no longer start as Expo. In an iOS app or web app project, ask the agent in chat to add Google sign-in.</Note>
 
 ## Before You Start
 
@@ -189,13 +185,11 @@ You can add a preview URL so sign-in works when you preview the app in Vibecode.
 
 ***
 
-## Existing Expo projects: update the scheme when you publish
-
-<Note>This section is for existing Expo (React Native) projects only. Website and iPhone app projects can skip it.</Note>
+## Important: Update the scheme only when you publish your app
 
 The **Vibecode scheme** (e.g. `vibecode`) will work when you test **inside the Vibecode app**. You do not need to change it for that.
 
-**As soon as you publish your real app** (e.g. to the App Store), you need to update the scheme to match your app’s own bundle identifier/scheme. Otherwise, when Google redirects back after sign-in, the deep link may open the wrong app or fail.
+**As soon as you publish your real app** (e.g. to the App Store or Play Store), you need to update the scheme to match your app’s own bundle identifier/scheme. Otherwise, when Google redirects back after sign-in, the deep link may open the wrong app or fail.
 
 **When you publish, update the scheme in all of these places so they match exactly:**
 
@@ -212,30 +206,7 @@ The **Vibecode scheme** (e.g. `vibecode`) will work when you test **inside the V
 
 ## Step 11: Ask the Vibecode Agent to Set Up Google Sign-In
 
-You've added the Google Client ID and Client Secret to the backend environment variables. Copy the prompt for your app into the project chat.
-
-### Website
-
-No keys needed (see the note at the top). Send:
-
-```
-Add Continue with Google to the sign-in and sign-up pages of the website. Keep email sign-in.
-```
-
-### iPhone App
-
-```
-I've added GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to the backend environment variables. Add Google Sign-In to the iPhone app.
-
-- Backend: use Better Auth with the Google social provider, reading GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET from env, with basePath "/api/auth". The redirect URI in Google Cloud is https://YOUR_BACKEND_URL/api/auth/callback/google. Add the app's own URL scheme to trustedOrigins.
-- iPhone app (Swift and SwiftUI): add a "Continue with Google" button. Start the sign-in on the backend, open the Google page with ASWebAuthenticationSession, and come back to the app through its own URL scheme.
-- Save the session token in the Keychain and send it with every backend request. Add a Sign out button that clears it.
-- App Store guideline 4.8 asks apps with Google sign-in to also offer Sign in with Apple, so add that too.
-```
-
-### Existing Expo Projects
-
-<Note>This prompt is for existing Expo (React Native) projects only.</Note>
+You've added the Google Client ID and Client Secret to the backend environment variables. Copy and paste the **entire** prompt below into the Vibecode agent so it has full context and can implement Google Sign-In correctly.
 
 Copy and paste this **entire block** into the Vibecode agent:
 

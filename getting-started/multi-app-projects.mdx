@@ -11,20 +11,22 @@ keywords: ["website and iphone app", "add a website to my app", "add an iphone a
 
 - The **website** is a React app in `webapp/`.
 - The **iPhone app** is a native Swift and SwiftUI app in `ios/`.
-- The **backend** (database, accounts, secret API keys) is a Bun server in `backend/`. Both apps call it.
+- The **backend** (database, accounts, secret API keys, uploads) is a Bun server in `backend/`. Both apps call it. A new website starts without one: the agent adds a backend when the app needs it. A website with no backend publishes as a static site.
 - `vibecode.json` at the project root lists which apps the project has.
 
 You don't edit any of this by hand. The agent adds the apps and connects them.
 
 ## Pick What to Build First
 
-On the web, click **New app** and choose **Web app** or **iOS app**. In the Vibecode iPhone app, tap **New project** and choose **Web project** or **iOS app**.
+On the web, click **New app** and choose **Web app**, **iOS app**, or **Website & iOS**. In the Vibecode iPhone app, tap **New project** and choose **Web project** or **iOS app**.
 
 This only decides what the agent builds first. It's not a permanent choice.
 
 ## Add the Other App Later
 
-Open the project chat and ask, for example:
+On the web, the app your project doesn't have yet shows a **+** on its tab (**Website** or **iOS**). Click it, then click **Add website** or **Add iPhone app**. You can also click one of the ideas there to put it in the chat box first.
+
+You can also ask in the project chat, for example:
 
 > Add a website for this app.
 
@@ -34,7 +36,7 @@ The agent adds the new app and connects it to the same backend, so accounts and 
 
 ## The Website and iOS Tabs
 
-When a project has both apps, a **Website** / **iOS** switch appears at the top of the workspace. Use it to move between them.
+On the web, every project shows a **Website** tab and an **iOS** tab. Use them to move between the apps. A project with both reopens on the tab you used last.
 
 | | **Website** | **iOS** |
 |---|---|---|
@@ -57,7 +59,11 @@ Vibecode doesn't build Android apps. The website runs in any phone's browser, An
 
 ## Copies of a Project
 
-When you remix or duplicate a project with an iPhone app, the copy doesn't keep the original's App Store identity (bundle ID and RevenueCat setup). The copy sets up its own when you publish it.
+When you remix or duplicate a project with an iPhone app, the copy gets its own iPhone app identity. It doesn't keep the original's App Store setup (bundle ID and RevenueCat), and sets up its own when you publish it.
+
+## Projects With Only an iPhone App
+
+An iPhone app with no website and no backend has nothing to deploy, so **Deploy** is off and says **No backend to deploy**. Use **Install on iPhone** or **Publish to App Store** instead.
 
 ## Older Projects
 
@@ -67,7 +73,7 @@ Website and iPhone app projects in use were converted to multi-app projects, so 
 
 <AccordionGroup>
   <Accordion title="Can I change my mind about what to build first?">
-    Yes. Ask the agent to add the other app at any time.
+    Yes. Add the other app at any time from its tab, or ask the agent.
   </Accordion>
 
   <Accordion title="Do the website and the iPhone app share data?">

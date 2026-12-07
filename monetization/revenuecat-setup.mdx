@@ -8,7 +8,7 @@ keywords: ["in app purchases", "how to add in app purchases", "revenuecat paywal
 **To sell subscriptions or in-app purchases in an iPhone app, you use Apple's in-app purchase system (App Review Guideline 3.1.1 requires it for digital goods; US App Store apps may also link to a web checkout), create the products in App Store Connect, and show them on a paywall with clear prices and a Restore Purchases button.** Vibecode does most of this with [RevenueCat](https://www.revenuecat.com/), which handles purchases, receipts, and subscription status for you. In an **iOS app** (Swift) project, ask the agent for a subscription: it connects RevenueCat, creates the products in App Store Connect, builds the paywall, and tests a purchase in the cloud simulator. In an existing Expo (React Native) project, connect RevenueCat in the **Payment** tab, then ask the agent to create your products and paywall. RevenueCat is free up to $2,500 in monthly tracked revenue, then 1% of tracked revenue.
 
 <Info>
-  **iOS app** (Swift) projects: ask the agent in chat, as described in [iOS App Projects](#ios-app-swift-projects). Existing Expo (React Native) projects: follow the [Payment tab steps](#mobile-app-react-native-projects). Charging on the web? Use [Stripe](/monetization/stripe-setup) instead.
+  **iOS app** (Swift) projects: ask the agent in chat, as described in [iOS App Projects](#ios-app-swift-projects). Existing **Mobile app** (React Native) projects: follow the [Payment tab steps](#mobile-app-react-native-projects). Charging on the web? Use [Stripe](/monetization/stripe-setup) instead.
 </Info>
 
 ## In-App Purchases at a Glance
@@ -61,9 +61,9 @@ You need a paid Vibecode plan, an [Apple Developer Program](/guides/apple-develo
 
 ## Mobile App (React Native) Projects
 
-<Note>For existing Expo (React Native) projects only. New projects are a website and a native iPhone app; for the iPhone app, see [iOS App Projects](#ios-app-swift-projects).</Note>
+<Note>This section is for existing **Mobile app** (React Native and Expo) projects only. New projects no longer start as Expo; in a new iPhone app, follow [iOS App Projects](#ios-app-swift-projects).</Note>
 
-In an existing Expo project, you connect RevenueCat in the **Payment** tab and add Apple's keys in RevenueCat yourself.
+In a **Mobile app** project, you connect RevenueCat in the **Payment** tab and add Apple's keys in RevenueCat yourself.
 
 ### Before You Start
 
@@ -72,7 +72,7 @@ You'll need the following:
 - A paid [**Vibecode plan**](/getting-started/plans-and-credits) (Plus or higher)
 - [**RevenueCat Account**](https://www.revenuecat.com/) (sign up for free)
 - [**Apple Developer Program Membership**](https://developer.apple.com/programs/) ($99/year). See [How to Create an Apple Developer Account](/guides/apple-developer-account).
-- An existing Expo (React Native) project
+- An existing **Mobile app** (React Native) project
 
 ### Step 1: Connect Your RevenueCat Account
 
@@ -247,7 +247,7 @@ Apple checks these during App Review. Getting them wrong is a common reason for 
 - **Link your terms of use and privacy policy** on the paywall and in your App Store listing.
 - **Submit your products with the app.** New in-app purchases must have complete metadata in App Store Connect and be submitted for review together with an app version.
 
-In existing Expo projects, the App Store [Preflight](/getting-started/deploy-app-store#run-preflight-first) check reviews your paywall for Restore Purchases, clear pricing, and non-Apple payment code before you submit. In iOS app projects, the agent validates your subscriptions in App Store Connect and fixes what Apple reports before it submits them. More in the [App Store rejections checklist](/guides/app-store-review-guidelines).
+In existing Mobile app projects, the App Store [Preflight](/getting-started/deploy-app-store#run-preflight-first) check reviews your paywall for Restore Purchases, clear pricing, and non-Apple payment code before you submit. In iOS app projects, the agent validates your subscriptions in App Store Connect and fixes what Apple reports before it submits them. More in the [App Store rejections checklist](/guides/app-store-review-guidelines).
 
 ## Troubleshooting
 

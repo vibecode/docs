@@ -7,26 +7,28 @@ keywords: ["native ios app builder", "build iphone app without mac", "swiftui ap
 
 **Vibecode builds native Swift and SwiftUI apps for iPhone and iPad and publishes them to the App Store.** Pick **iOS app** when you create a project and the agent writes a standard Xcode project in Swift (not React Native, not a web view), builds it on cloud Macs, and runs it in a cloud iOS Simulator streamed to your browser or phone. When it's ready, Vibecode installs it on your iPhone or uploads it to the App Store and submits it for review with your Apple Developer account.
 
-Need it on Android? Vibecode can't build an Android app. Ask the agent to add a website to the same project: it runs in any phone's browser and shares the same backend.
+Want a website too? Pick **Website & iOS**, or ask the agent for a website later in the same project. You don't need a Mac or Xcode for any of them.
 
 <Frame caption="Built on iPhone: describe an app on your iPhone, and Vibecode writes the Swift, builds it, and installs it">
   <video controls playsInline preload="metadata" className="w-full rounded-xl" poster="/images/videos/built-on-iphone-launch-poster.jpg" src="/images/videos/built-on-iphone-launch.mp4" />
 </Frame>
 
-## iPhone App and Website in One Project
+## iOS App, Web App, or Both?
 
-A project can hold an iPhone app and a website. They share one backend, so accounts and data are the same in both. When a project has both, use the **Website** / **iOS** switch at the top of the workspace to move between them.
+You choose what to start with when you create a project:
 
-| | iPhone app | Website |
+| | iOS app | Web app |
 |---|---|---|
-| **Language** | Swift and SwiftUI | React and TypeScript |
+| **Language** | Swift and SwiftUI | Web (TypeScript) |
 | **Runs on** | iPhone and iPad | Any browser |
 | **Preview** | Cloud iOS Simulator, streamed live | In the browser |
 | **Install on your phone** | Vibecode builds and signs it for your iPhone | Open the URL |
-| **Publish** | App Store or TestFlight, built, signed, and uploaded by Vibecode | **Deploy** to a URL or your own domain |
-| **Payments** | [RevenueCat](/monetization/revenuecat-setup#ios-app-swift-projects), set up by the agent | [Stripe](/monetization/stripe-setup) |
+| **App Store** | Built, signed, and uploaded by Vibecode | Not applicable |
+| **In-app purchases** | [RevenueCat](/monetization/revenuecat-setup#ios-app-swift-projects), set up by the agent | [Stripe](/monetization/stripe-setup) |
 
-See [Multi-app projects](/getting-started/multi-app-projects) for how to add the other app.
+Pick **iOS app** when you want a real native iPhone app that looks and feels like one, and **Website & iOS** when you want both. Vibecode no longer starts new React Native (Expo) projects; existing **Mobile app** projects still open, edit, and publish. For how Swift compares to React Native, see [Swift vs React Native](/guides/swift-vs-react-native).
+
+You can add the other app later in the same project. See [Multi-app projects](/getting-started/multi-app-projects).
 
 ## Create a Native iOS App
 
@@ -143,17 +145,21 @@ Native iOS projects are standard Xcode projects that use Swift Package Manager f
 
 ## Copies of an iPhone App
 
-When you remix or duplicate a project with an iPhone app, the copy doesn't keep the original's App Store identity (bundle ID and RevenueCat setup). The copy sets up its own when you publish it.
+When you remix or duplicate a project with an iPhone app, the copy gets its own iPhone app identity. It doesn't keep the original's App Store setup (bundle ID and RevenueCat), and sets up its own when you publish it.
 
-## Not Available for iPhone Apps
+## What's Different From Existing Mobile App Projects
 
-- **Share links**: a native app has no web URL to share. Use **Install** to put it on your phone, or invite testers with [TestFlight](/guides/testflight).
+If you also have older **Mobile app** (React Native and Expo) projects, a few of their features don't apply to native iOS apps:
+
+- **Share links and the Appsmith app**: a native app has no web URL to share. Use **Install** to put it on your phone.
+- **Preflight**: the App Store preflight check is for Expo projects
+- **Expo integrations** such as [Expo Push Notifications](/integrations/expo-push-notifications)
 
 ## Frequently Asked Questions
 
 <AccordionGroup>
-  <Accordion title="Does Vibecode build native iOS apps or React Native?">
-    Native. iPhone apps are Swift and SwiftUI, compiled with Xcode, with no React Native or web view. For older Expo (React Native) projects, see [Existing Expo projects](/guides/existing-expo-projects).
+  <Accordion title="Does Vibecode build native iOS apps or only React Native?">
+    Native. **iOS app** projects are native Swift and SwiftUI, compiled with Xcode, with no React Native or web view. Vibecode no longer starts new React Native projects; existing **Mobile app** (React Native and Expo) projects still open, edit, and publish.
   </Accordion>
 
   <Accordion title="Can I publish a Swift app to the App Store from Vibecode?">
@@ -173,7 +179,7 @@ When you remix or duplicate a project with an iPhone app, the copy doesn't keep 
   </Accordion>
 
   <Accordion title="Can a native iOS app run on Android?">
-    No. Swift apps run on Apple devices. For Android users, ask the agent to add a website to the same project. It runs in any phone's browser.
+    No. Swift apps run on Apple devices. To reach Android users too, add a website to the same project: it runs in any phone's browser.
   </Accordion>
 </AccordionGroup>
 

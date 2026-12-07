@@ -1,6 +1,6 @@
 ---
 title: "Web App"
-description: "Build websites and native iPhone apps from your browser at vibecodeapp.com"
+description: "Build iPhone apps and web apps from your browser at vibecodeapp.com"
 ---
 
 The Vibecode web app at [vibecodeapp.com](https://www.vibecodeapp.com) lets you build from any browser. You describe your idea, the agent builds it, and you test it in a live preview next to the chat.
@@ -9,19 +9,24 @@ The Vibecode web app at [vibecodeapp.com](https://www.vibecodeapp.com) lets you 
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" poster="/images/videos/web-3d-space-game-poster.jpg" src="/images/videos/web-3d-space-game.mp4" />
 </Frame>
 
-A project can hold two apps that share one backend:
+It builds every project type:
 
-- **Website**: a website or web app that runs in any browser
-- **iPhone app**: a native Swift app for iPhone and iPad. See [Native iOS Apps](/getting-started/native-ios-apps).
+- **iOS app**: a native Swift app for iPhone and iPad. See [Native iOS Apps](/getting-started/native-ios-apps).
+- **Web app**: a website or web app that runs in any browser
+- **Website & iOS**: both in one project
 
-See [Multi-app projects](/getting-started/multi-app-projects).
+Existing **Mobile app** (React Native and Expo) projects also open here, but new projects no longer start as Expo.
 
 ## Start a Project
 
-- **From the home page:** type your idea in the prompt box ("What do you want to create?"). Use the picker in the prompt box to choose **Web** or **iOS**, then send.
-- **From your projects:** click **New app** in the sidebar (or **Create** on the **Workspaces** page). Choose **Web app** or **iOS app**, then describe what you want to build.
+- **From the home page:** type your idea in the prompt box ("What do you want to create?"). Use the platform picker in the prompt box to choose **Web** or **iOS**, then send.
+- **From your projects:** click **New app** in the sidebar (or **Create** on the **Workspaces** page). Choose **Web app**, **iOS app**, or **Website & iOS**, then describe what you want to build.
 
-Your pick only decides which app the agent builds first. To add the other one later, ask the agent in the project chat, for example "Add an iPhone app for this project" or "Add a website for this app".
+<Frame caption="New app: pick Web app, iOS app, or Website & iOS">
+  <img src="/images/screens/new-app-menu.png" alt="New app: pick Web app, iOS app, or Website & iOS" style={{ maxWidth: "285px" }} />
+</Frame>
+
+The platform picker only appears before a project is created. It only decides which app the agent builds first. To add the other app later, click the **Website** or **iOS** tab with a **+** in your project, then **Add website** or **Add iPhone app**. See [Multi-app projects](/getting-started/multi-app-projects).
 
 New to prompting? See [Creating Your First App](/getting-started/creating-first-app).
 
@@ -42,10 +47,11 @@ A project opens with the chat on the left and your app on the right.
 
 ### Preview
 
-What you see depends on the app. When a project has both apps, use the **Website** / **iOS** switch above the preview to choose one:
+What you see depends on the app. Use the **Website** and **iOS** tabs in your project to switch between apps:
 
-- **Website**: a browser preview. Switch between **Desktop**, **Tablet**, and **Mobile** sizes, or open it in a new tab.
-- **iOS**: a live stream of an iOS Simulator in the cloud. See [How the Preview Works](/getting-started/native-ios-apps#how-the-preview-works).
+- **Web app**: a browser preview. Switch between **Desktop**, **Tablet**, and **Mobile** sizes, or open it in a new tab.
+- **Mobile app** (existing Expo projects): runs in the browser. Click **Open on mobile** for a QR code to preview it on your phone. You can also switch the simulator type to **iOS (beta)**.
+- **iOS app**: a live stream of an iOS Simulator in the cloud. See [How the Preview Works](/getting-started/native-ios-apps#how-the-preview-works).
 
 Use the tab bar to switch between **Preview** and **Code**, or open tools like **API**, **Env Var**, **Database**, and **Logs**. The **API** tab is where you add [integrations](/integrations/index).
 
@@ -53,7 +59,7 @@ Use the tab bar to switch between **Preview** and **Code**, or open tools like *
 
 - Your credit balance, shown in dollars. Click it to buy more credits, turn on auto reload, or redeem a promo code. See [Plans and Credits](/getting-started/plans-and-credits).
 - **MCP**: connect Claude Code, Codex, or Cursor to your project with the [Vibecode MCP](/guides/vibecode-mcp). It also has a small "Download code" link ([Download Code](/getting-started/download-code) is on Pro and Max plans)
-- **Share**: once your website is published, copy its link or share it. Before that, it asks you to publish first.
+- **Share**: share the app on the tab you're on. A website needs to be published first. See [Share Your App](/getting-started/sharing-app).
 - **Deploy** or **Publish**: see [Publish Your App](#publish-your-app)
 
 <Frame caption="Click your credit balance to buy credits, compare plans, or set up auto reload">
@@ -70,8 +76,9 @@ The button in the top right depends on which app you're looking at:
 
 | App | Button | What's inside |
 |---|---|---|
-| **iPhone app** | **Publish** | **Install** on your iPhone, or **Publish to App Store** |
-| **Website** | **Deploy** | Put your website online at a live URL |
+| **iOS app** | **Publish** | **Install** on your iPhone, or **Publish to App Store** |
+| **Mobile app** (existing Expo projects) | **Deploy** | **Submit to App Store**, and deploy your backend if your app has one |
+| **Web app** | **Deploy** | Put your app online at a live URL |
 
 <Frame caption="Publish menu for an iOS app">
   <img src="/images/screens/publish-menu-ios.png" alt="Publish menu for an iOS app" style={{ maxWidth: "500px" }} />
