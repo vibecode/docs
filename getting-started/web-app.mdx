@@ -36,10 +36,14 @@ A project opens with the chat on the left and your app on the right.
 
 ### Prompt Box
 
-- The model picker shows the current model. Click it to choose which AI model builds your app. Some models also let you set **Reasoning**.
+- The model picker shows the current model. Click it to choose which AI model builds your app. Some models also let you set **Reasoning**. The default, **Automatic**, uses Claude Sonnet 5.5. A model you pick yourself stays picked.
 - The camera button attaches a screenshot of the preview
 - The mic button lets you dictate your prompt
-- Drag files onto the prompt box to attach them
+- Drag files onto the prompt box to attach them. Any file type works, zips included, up to 5 GB each.
+
+When the agent needs an API key or other secret, it asks for it in a private card above the prompt box, with hidden fields and, when it helps, a link to where you get the key. What you enter goes to your project's environment variables, not the chat.
+
+Under each finished reply there's a copy button. When a chat gets long for its model, the **Clear context** button at the top of the workspace turns amber. Clearing context speeds up edits and uses fewer credits.
 
 <Frame caption="The model picker in the prompt box">
   <img src="/images/screens/model-picker.png" alt="The model picker in the prompt box" style={{ maxWidth: "275px" }} />
@@ -68,7 +72,7 @@ Use the tab bar to switch between **Preview** and **Code**, or open tools like *
 
 The menu next to your project name has **Change Icon**, **Duplicate**, **Hard Restart**, **Export chat**, and **Delete**.
 
-Your projects are listed on the **Workspaces** page. **Settings** is in the sidebar there.
+Your projects are listed on the **Workspaces** page. Pin the ones you use most with the pin icon or the **⋯** menu; pins also show in the Vibecode iPhone and Android apps. **Settings** is in the sidebar there.
 
 ## Publish Your App
 
@@ -96,7 +100,7 @@ You don't have to wait for the agent to finish.
 - **Manage the queue.** Queued prompts sit above the prompt box (for example, "2 in queue"). Click to open the list, then hover a prompt to edit or delete it.
 - **Stop** ends the current run and clears the queue.
 
-Queued prompts run in order, one at a time, as each run finishes. They're saved with your project, so they still run if you refresh or close the tab.
+Queued prompts run in order, one at a time, as each run finishes. They're saved with your project, so they still run if you refresh or close the tab. A prompt still queued after 7 days expires instead of running.
 
 <Tip>After you send a prompt, Vibecode suggests keeping the tab open in the background and offers **Enable notifications**. Turn them on and your browser tells you when your app is ready. On desktop this shows as a pop-up message; in a phone browser, as a card above the prompt box.</Tip>
 

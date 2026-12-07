@@ -49,13 +49,17 @@ Your app runs in a real iOS Simulator in the cloud. What you see in the browser 
 Preview controls:
 
 - **Reload**: rebuilds your app from the latest code and restarts it in the simulator
-- **Hard reset** (web) / **Reset simulator** (iPhone project menu): starts a fresh simulator if it gets stuck. If the latest version of your app is already built, it reopens right away without a rebuild.
+- **Home** and **App Switcher** (web): press the simulator's Home button or open the app switcher, like on a real iPhone
+- **Hard reset** (web) / **Reset simulator** (iPhone project menu): starts a fresh simulator if it gets stuck, and clears your app's data. If the latest version of your app is already built, it reopens right away without a rebuild.
+- **Power** (web): stops the simulator. It uses credits while it's on. See [If the Preview Pauses](#if-the-preview-pauses).
 
-<Note>The preview runs as an iPhone or an iPhone Duo. Your app is still built for iPad too.</Note>
+Your app's data and sign-ins stay in the preview between sessions, so you don't have to sign in again each time you open the project. A hard reset starts it empty again.
 
-### Preview on iPhone Duo
+<Note>On the web, the preview runs as an iPhone, an iPhone Duo, or a 13-inch iPad Pro. In the Vibecode iPhone app, it runs as an iPhone.</Note>
 
-iPhone Duo is the foldable iPhone. On the web, use the device switch in the preview toolbar to pick **iPhone** or **iPhone Duo**.
+### Preview on iPhone Duo or iPad
+
+iPhone Duo is the foldable iPhone. On the web, open **Device** in the preview toolbar and pick **iPhone**, **iPhone Duo**, or **iPad**. The agent also uses the iPad to take your app's iPad screenshots for the App Store.
 
 <Frame caption="Folded on the outer display, then unfolded: the app moves to the inner display">
   <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" style={{ maxWidth: "560px" }} poster="/images/videos/iphone-duo-pulse-poster.jpg" src="/images/videos/iphone-duo-pulse.mp4" />
@@ -75,7 +79,9 @@ When the agent finishes, Vibecode makes sure the app builds and loads the new ve
 
 ### If the Preview Pauses
 
-If you don't use the preview or send a prompt for an hour, the simulator stops. The preview asks **Are you still here?** over your app's last screen. Click or tap **I'm still here** to start it again, or just send a prompt. On the web, the toolbar shows **Simulator paused** until you're back.
+The simulator uses credits while it's on, so it stops on its own soon after you leave the tab, or after 10 minutes without use. On the web, the preview shows **Paused after 10 minutes idle to save your credits** over your app's last screen. Click **Resume simulator** to start it again. To stop it yourself, press the power button in the preview toolbar.
+
+Only one simulator per project is billed at a time, even if you have the project open on the web and in the Vibecode iPhone app.
 
 ## Install on Your iPhone
 
@@ -128,6 +134,8 @@ Native iOS projects don't use Expo. Vibecode builds, signs, and uploads the app 
 5. Click **Confirm and publish**
 
 Vibecode then shows its progress as it works: **Preparing your release**, **Uploading to Apple**, **Apple is processing your build**, **Updating your listing**, and **Submitting for review**. On your first publish, it may send you back to the project chat, where the agent finishes App Store setup such as your listing details and screenshots.
+
+After that, **Publish** shows where your app is with Apple, such as **Waiting for Apple's review**, **Apple is reviewing it**, **Apple sent it back**, or **Live on the App Store**. Vibecode also emails you when Apple sends the app back, approves it for you to release, or first puts it on the App Store. See [After You Submit](/getting-started/deploy-app-store#after-you-submit).
 
 Your listing, Apple's review, and what to do after approval are covered in [How to Publish an App to the App Store](/getting-started/deploy-app-store#complete-your-listing-and-submit).
 

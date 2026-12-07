@@ -148,7 +148,7 @@ Already have a Supabase or Firebase project, or want one? The agent can connect 
 4. Ask the agent, for example: "Use my Supabase project for the database and login instead of the built-in backend. The keys are in the env vars."
 5. Set up the tables and security rules the agent asks for in Supabase or Firebase, then test sign-in on a [deployed app](/deploying/guide) or real device
 
-<Warning>Never paste secret keys into the chat. Put them in the **Env Var** tab.</Warning>
+<Warning>Never paste secret keys into the chat. Put them in the **Env Var** tab. On the web, when the agent needs a key, it asks for it in a private card above the chat box: the values go straight to your project's environment variables and never appear in the chat.</Warning>
 
 ## Viewing and Managing Your Data
 

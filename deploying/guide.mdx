@@ -107,6 +107,22 @@ Once your URL and environment variables are set, hit **Deploy**. Vibecode will b
 
 When it's done, your app is live. You can share the URL with anyone (for websites), and they'll be able to use your app immediately. If you have a Testflight build, you may need to publish a new build pointing to your deployed backend.
 
+A website with no backend publishes as a static site. If a backend publish fails, Vibecode has the agent fix the cause and publishes again on its own, up to 3 tries.
+
+## Keeping Your Live App Up to Date
+
+Once your app is live, the agent publishes finished changes to your website and backend for you. When a change is done and the agent has checked that it works, it publishes it as its last step. Republishing usually costs nothing. Changes to the iPhone app itself still need a new build: install it again or publish a new version to the App Store.
+
+The agent holds a change back when it isn't finished, doesn't work yet, or could break something your users rely on, such as sign-in, payments, or saved data. Every reply says whether the live app is getting the change. The agent doesn't publish an app for the first time unless you ask.
+
+To keep a change off your live app, say so in your message, for example "don't publish this yet." To publish, click **Deploy** or ask the agent to publish.
+
+## Taking Your App Offline
+
+Ask the agent to unpublish your app, and confirm on the **Unpublish** card it shows in the chat. You can also take it down from **Settings** in the deployment dashboard.
+
+Unpublishing takes your website offline, including the links to earlier versions. Publish again to bring it back.
+
 ## Step 5: Access the Deployment Dashboard
 
 After deploying, you can manage everything from the deployment dashboard. Access it through the deployment dropdown -> 'deployment details' button. There is also a all 'deployments' page which is accessible on the Vibecode workspace home page under 'App library' on the left.
@@ -233,6 +249,7 @@ If a payment fails, you have a **7-day grace period** to update your payment inf
 
 **Deployment failed?**
 
+- A failed backend publish is retried on its own: the agent fixes the cause and Vibecode publishes again, up to 3 tries
 - Check your environment variables for typos or missing values
 - Review the build logs for specific error messages
 - Make sure your app runs correctly inside Vibecode before deploying
