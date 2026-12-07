@@ -111,9 +111,9 @@ A website with no backend publishes as a static site. If a backend publish fails
 
 ## Keeping Your Live App Up to Date
 
-Once your app is live, the agent publishes finished changes to your website and backend for you. When a change is done and the agent has checked that it works, it publishes it as its last step. Republishing usually costs nothing. Changes to the iPhone app itself still need a new build: install it again or publish a new version to the App Store.
+Once your app is live, the agent is told to lean toward publishing finished changes to your website and backend. When a change is done and the agent has checked that it works, it usually publishes it as its last step. This is guidance for the agent, not a guarantee, so check its reply. Republishing usually costs nothing. Changes to the iPhone app itself still need a new build: install it again or publish a new version to the App Store.
 
-The agent holds a change back when it isn't finished, doesn't work yet, or could break something your users rely on, such as sign-in, payments, or saved data. Every reply says whether the live app is getting the change. The agent doesn't publish an app for the first time unless you ask.
+The agent holds a change back when it isn't finished, doesn't work yet, or could break something your users rely on, such as sign-in, payments, or saved data. The agent's reply should say whether the live app is getting the change. The agent doesn't publish an app for the first time unless you ask. On a free account that has never paid, the agent can't publish.
 
 To keep a change off your live app, say so in your message, for example "don't publish this yet." To publish, click **Deploy** or ask the agent to publish.
 
@@ -121,7 +121,7 @@ To keep a change off your live app, say so in your message, for example "don't p
 
 Ask the agent to unpublish your app, and confirm on the **Unpublish** card it shows in the chat. You can also take it down from **Settings** in the deployment dashboard.
 
-Unpublishing takes your website offline, including the links to earlier versions. Publish again to bring it back.
+Unpublishing takes your website offline, including the links to earlier versions. It also deletes your app's logs, database, environment variables, and analytics data. Publishing again does not bring that data back.
 
 ## Step 5: Access the Deployment Dashboard
 
