@@ -69,7 +69,9 @@ The first time you deploy, you'll pick a URL for your project. This is the web a
   className="rounded-lg"
 />
 
-Choose something memorable and relevant to your project. Your URL will look like `your-project.vibecode.run` or similar. You can also [connect a custom domain](/deploying/custom-domain) to use your own URL.
+In **First Deployment Setup**, type a name under **Customize your subdomain**, or click **Skip** and Vibecode picks one for you. Your URL will look like `your-project.vibecode.run`. You can also [connect a custom domain](/deploying/custom-domain) to use your own URL.
+
+For a website with a backend, the next step is **Password protection**. Turn on **Enable password protection** to keep the site private while you test, or leave it off. You can change it later in the deployment's settings.
 
 <Tip>
   Pick a URL that's easy to share and remember. You can change it later from the
@@ -78,7 +80,15 @@ Choose something memorable and relevant to your project. Your URL will look like
 
 ## Step 3: Configure Environment Variables
 
-Next, you'll review and confirm your environment variables. These are the secret (API) keys your app needs to connect to external services.
+Environment variables are the secret (API) keys your app needs to connect to external services. Your preview and your live app each have their own.
+
+**The first deploy copies your preview's environment variables to the live app as they are, test keys included.** There is no review step the first time. On later deploys, if your preview has keys the live app doesn't, Vibecode shows **Update environment variables** so you can set them before it publishes.
+
+To swap in your live keys after the first deploy:
+
+1. Click **Deployments** (top right), then **Deployment details**, then the **Environment** tab
+2. Pick **Backend** or **Frontend**, click a key, paste the live value (for example a Stripe `sk_live_` key), and save
+3. Publish again: click **Deploy N updates** in the **Deployments** menu, or ask the agent to publish. Saved changes only reach the live app after a publish
 
 <img
   src="/deploying/env_setup_3.png"
@@ -94,7 +104,7 @@ For example:
 - **RevenueCat** has sandbox keys and production keys
 - **Stripe** has test mode and live mode API keys
 
-Double-check that you're using your production keys here. Using test keys in a deployed app can cause features to break or behave unexpectedly.
+Double-check that your live app uses production keys. Using test keys in a deployed app can cause features to break or behave unexpectedly.
 
 <Warning>
   If you're unsure which keys to use, check your API provider's documentation.
@@ -109,7 +119,7 @@ When it's done, your app is live. You can share the URL with anyone (for website
 
 ## Step 5: Access the Deployment Dashboard
 
-After deploying, you can manage everything from the deployment dashboard. Access it through the deployment dropdown -> 'deployment details' button. There is also a all 'deployments' page which is accessible on the Vibecode workspace home page under 'App library' on the left.
+After deploying, you can manage everything from the deployment dashboard. In your project, click **Deployments** (top right), then **Deployment details**. To see all your live apps, open **Deployments** in the sidebar of the Workspaces page.
 
 <img
   src="/deploying/deployment_access_4.png"
@@ -129,7 +139,7 @@ The dashboard gives you full visibility into your deployed app—what's happenin
   className="rounded-lg"
 />
 
-Your deployment dashboard has seven tabs, each serving a specific purpose:
+Your deployment dashboard has these tabs. Which ones you see depends on your app: **Database**, **Logs**, and **Environment** show for an app with a backend, and **Domain** for a website with a backend.
 
 <img
   src="/deploying/dashboard_tabs_6.png"
@@ -144,7 +154,7 @@ View a complete history of every deployment you've made. See when each version w
 
 ### Database
 
-If your app uses Vibecode Cloud for data storage, this tab lets you view and edit your data, which can be big assistance in debugging.
+If your app uses Vibecode Cloud for data storage, this tab lets you view and edit your live app's data, which can be big assistance in debugging. This is a different database from your preview's. See [Preview and Live Are Separate](#preview-and-live-are-separate).
 
 ### Logs
 
@@ -161,7 +171,7 @@ This is where you'll spend time when something isn't working. Production logs sh
 
 ### Environment
 
-View and edit your environment variables after deployment. If you need to rotate an API key, add a new integration, or fix a misconfigured secret, this is where you do it.
+View and edit your live app's environment variables. If you need to rotate an API key, add a new integration, or fix a misconfigured secret, this is where you do it. Saved changes apply after you publish again.
 
 ### Analytics (coming soon!)
 
@@ -175,21 +185,47 @@ Configure your app's domain settings. By default, you get a `.vibecode.run` subd
 
 General settings for your deployment. Manage access, or take down your deployment if needed.
 
+To take your app offline, click **Undeploy project**, then **Undeploy**, then **Unpublish**. This clears the live app's logs, database, environment variables, and analytics. Unpublishing during a free trial uses up the trial for that project.
+
+<Warning>
+  If you need your live app's data, contact support before you unpublish. Deploying again starts with an empty database.
+</Warning>
+
+## Preview and Live Are Separate
+
+Your project has two copies: the **preview** you build in, and the **live app** people use after you deploy. Each has its own database and its own environment variables. There is no separate staging copy: use the preview to test.
+
+| | Preview | Live app |
+| --- | --- | --- |
+| **Database** | **Database** tab in your project | **Deployment details** → **Database** |
+| **Environment variables** | **Env Var** tab in your project | **Deployment details** → **Environment** |
+
+- **Data:** a new live app starts with an empty database. Data you add in the preview stays in the preview. To copy test data across, ask the agent for a one-time import script.
+- **Keys:** the first deploy copies your preview's keys, test keys included. After that, live keys change only in **Environment**, and only after you publish again.
+- **Unpublish:** clears the live app's database, logs, and environment variables. Your preview is not affected.
+
 ## Pricing
 
-Deployment pricing is straightforward and included with your Vibecode subscription:
+Each plan includes a number of live apps with a backend (database, sign-in, API). A free account that has never paid can't deploy.
 
-| Plan     | Included Deployments |
-| -------- | -------------------- |
-| **Plus** | 1 deployment         |
-| **Pro**  | 3 deployments        |
-| **Max**  | 5 deployments        |
+| Plan     | Included live apps with a backend |
+| -------- | --------------------------------- |
+| **Free** | 0                                 |
+| **Plus** | 1                                 |
+| **Pro**  | 3                                 |
+| **Max**  | 5                                 |
 
-Need more? Additional deployments are **$20/month each**.
+Need more? Each extra live app with a backend is **$20/month**. A website with no backend doesn't use one of these. Updating an app that's already live is free.
 
 ## Payment and Billing
 
 The included deployments with your plan (1 for Plus, 3 for Pro, 5 for Max) are part of your Vibecode subscription. As long as your subscription is active, these deployments stay online at no extra cost.
+
+- **Before you deploy:** the Deploy menu shows how many included cloud slots are open, or says **This deployment will be charged to your account.**
+- **Free trial:** a new extra live app starts with a 3-day free trial, once per project. You need a saved card. After 3 days it becomes $20/month on its own. Click **Convert now** to start paying sooner.
+- **See what you pay for:** open **Settings** from the Workspaces sidebar, then **Billing** → **All deployments billing**. Each app shows **Included**, a trial countdown, or **Removed in N days**.
+- **Stop paying for an app:** unpublish it (see [Settings](#settings)). This clears its live data.
+- **Downgrade or cancel your plan:** apps over your new count stay live for 7 days, then go offline unless you click **Keep it** ($20/month). Extra apps you already pay for keep billing until you unpublish them. See [Cancel your plan and stop all charges](/getting-started/cancel-plan).
 
 ### Adding More Deployments
 
@@ -207,10 +243,9 @@ If you need more deployments than your plan includes, you have two options:
 
 ### Updating Payment Information
 
-You can update your payment method in two places:
+Open **Settings** from the Workspaces sidebar, then **Billing**, and click **Manage** to change your card in Stripe.
 
-- From the **Deploy** dropdown menu
-- From the deployment dashboard for a specific project
+If a payment fails, an **Update Payment Method** button also shows in the **Deployments** menu and on the deployment dashboard.
 
 <Tip>
   We only ask for your payment method once. After you add a card for your first

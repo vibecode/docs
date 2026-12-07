@@ -1,0 +1,68 @@
+---
+title: "Fix Apple Account Errors (403, API Keys, Agreements)"
+sidebarTitle: "Fix Apple Account Errors"
+description: "What to do when Apple refuses to connect your account: 403, \"can't create API keys\", missing agreements, and sign-in code problems"
+keywords: ["apple 403", "can't create api keys", "app store connect api key", "required agreement is missing", "apple developer agreement", "connect apple account"]
+---
+
+When you connect your Apple account, Vibecode signs in to App Store Connect and makes an App Store Connect API key for you. Apple refuses if your membership, role, or agreements aren't ready. The message on the **Connect Apple Account** page tells you which case you hit, followed by Apple's own error.
+
+You reach that page from **Publish** → **Publish to App Store** → **Add an App Store Connect key**, or from **Install on iPhone** → **Connect Apple credentials**.
+
+## "Your Apple ID can't create API keys" (Apple 403)
+
+Apple answers 403 or `NOT_AUTHORIZED` when the team has no paid membership, your Apple ID's role is too low, or nobody has requested API access yet.
+
+1. Make sure the team has a paid [Apple Developer Program](https://developer.apple.com/account) membership ($99 a year)
+2. Make sure this Apple ID has the **Account Holder** or **Admin** role on the team
+3. Have the Account Holder open App Store Connect → **Users and Access** → **Integrations** and request API access
+4. Sign in again, or connect an existing key with **Use an API Key Instead**
+
+## "A required agreement is missing or has expired"
+
+Apple blocks App Store Connect API access until the team's Account Holder accepts Apple's latest agreements.
+
+1. The Account Holder signs in at [appstoreconnect.apple.com/business](https://appstoreconnect.apple.com/business) and accepts every pending agreement
+2. They also accept any banner at [developer.apple.com/account](https://developer.apple.com/account)
+3. Sign in again
+
+During a publish, the same problem shows on the bar above the chat box as **Accept Apple's latest agreements to keep publishing** with an **Open** button. It closes by itself once Apple reports the agreements are accepted.
+
+## "This Apple ID isn't on an App Store Connect team yet"
+
+Your enrollment isn't finished, or you were never invited to a team.
+
+1. Enroll at [developer.apple.com/programs/enroll](https://developer.apple.com/programs/enroll), or have your team's Account Holder invite you in App Store Connect → **Users and Access**
+2. Sign in at [appstoreconnect.apple.com](https://appstoreconnect.apple.com) and accept anything it asks
+3. Sign in again
+
+## Sign-In and Code Problems
+
+- **Wrong Apple ID or password:** your browser or password manager may have filled in your Vibecode login. Clear both fields and type the email and password you use at developer.apple.com.
+- **No trusted phone number:** add one at [account.apple.com](https://account.apple.com) → **Sign-In and Security** → **Two-Factor Authentication**, then sign in again.
+- **Security key on your Apple ID:** this can't be completed here. Make a key in App Store Connect → **Users and Access** → **Integrations** → **Team Keys** with the **Admin** role, download the `.p8` file (Apple lets you download it once), and add it with **Use an API Key Instead**.
+- **Too many codes:** Apple has paused codes for this Apple ID. Wait an hour, then sign in again.
+- **Apple needs a step in your browser:** sign in at account.apple.com, developer.apple.com, and appstoreconnect.apple.com, accept anything they ask, then sign in again.
+
+## Buttons on the Bar Above the Chat
+
+When the agent needs you to do something only you can do, it puts a button on the bar above the chat box:
+
+| It says | Button | What to do |
+| --- | --- | --- |
+| Sign in to Apple to finish App Store setup | **Sign in** | Sign in with your Apple ID and enter Apple's code. The publish carries on by itself |
+| Accept Apple's latest agreements to keep publishing | **Open** | The Account Holder accepts every pending agreement |
+| Finish Apple's Paid Apps agreement, tax and banking | **Open** | The Account Holder completes it. Needed for in-app purchases |
+| Register your iPhone to install your app | **Register** | Register your iPhone, then the install continues |
+| Your app is ready to install on your iPhone | **Install** | Open it on your iPhone and install the app |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Apple Developer Account" icon="apple" href="/guides/apple-developer-account">
+    Create and connect your Apple Developer account
+  </Card>
+  <Card title="Publish to the App Store" icon="rocket" href="/getting-started/deploy-app-store">
+    The full App Store guide
+  </Card>
+</CardGroup>

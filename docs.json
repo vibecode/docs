@@ -18,7 +18,7 @@
         "groups": [
           {
             "group": "Welcome",
-            "pages": ["index", "getting-started/plans-and-credits"]
+            "pages": ["index", "getting-started/plans-and-credits", "getting-started/cancel-plan"]
           },
           {
             "group": "Build Your First App",
@@ -185,6 +185,7 @@
                 "pages": [
                   "getting-started/deploy-app-store",
                   "guides/apple-developer-account",
+                  "guides/apple-account-errors",
                   "guides/publish-app-without-mac",
                   "guides/testflight",
                   "guides/app-store-review-guidelines"
