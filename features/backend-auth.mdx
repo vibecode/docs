@@ -152,7 +152,7 @@ Already have a Supabase or Firebase project, or want one? The agent can connect 
 
 ## Viewing and Managing Your Data
 
-Once your app has a database, you can view and edit your data from the deployment dashboard. After [deploying your app](/deploying/guide), go to the **Database** tab to browse tables, view records, and make edits.
+Your preview and your live app have separate databases. The **Database** tab in your project shows your preview's data. After [deploying your app](/deploying/guide), your live app's data is in **Deployment details** → **Database**, where you can browse tables, view records, and make edits.
 
 This is useful for debugging, customer support, and content management.
 
@@ -176,7 +176,15 @@ This is useful for debugging, customer support, and content management.
   </Accordion>
 
   <Accordion title="What happens to my database when I deploy?">
-    Your database deploys with your app. View and manage it from the **Database** tab in your [deployment dashboard](/deploying/guide).
+    Your live app gets its own database, and it starts empty. Data you add in the preview stays in the preview, and there is no separate staging copy. See live data in **Deployment details** → **Database**. To copy test data across, ask the agent for a one-time import script. See [Preview and Live Are Separate](/deploying/guide#preview-and-live-are-separate).
+  </Accordion>
+
+  <Accordion title="Do my environment variables carry over to the live app?">
+    The first deploy copies your preview's environment variables to the live app as they are, test keys included. After that, change live keys in **Deployment details** → **Environment**, then publish again: edits there apply only after a publish.
+  </Accordion>
+
+  <Accordion title="What happens to my data if I unpublish?">
+    Unpublishing clears the live app's database, logs, and environment variables. Deploying again starts with an empty database. If you need the data, contact support before you unpublish.
   </Accordion>
 
   <Accordion title="How do users sign in?">

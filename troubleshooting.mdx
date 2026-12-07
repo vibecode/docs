@@ -17,23 +17,36 @@ Your credit balance is shown at the top of any project and in **Settings** > **C
   See all plans and credit options
 </Card>
 
-## My app isn't generating
+## The agent is stuck or not responding
 
-If the AI isn't responding or your app isn't building:
+If the agent has been working for a long time, stopped, or doesn't reply:
 
-1. **Check your credits**: generation requires credits. See your balance at the top of your project (web) or in Profile (iPhone)
-2. **Start a new chat** — tap the "+" button to start a fresh conversation
-3. **Simplify your prompt** — try a shorter, clearer description of what you want
-4. **Check your internet connection** — Vibecode requires an active connection
+1. **Stop and resend**: click **Stop** in the prompt box, then send your request again as one short message
+2. **Clear context**: in a long conversation, click **Clear context** at the top of the project, then send your next request. Your app and code stay
+3. **Hard Restart**: open the menu next to your project name and click **Hard Restart**, then send again
+4. **Project paused**: if the project shows **Project paused**, click **Resume**
+5. **Check your credits**: the agent can't start without credits. See your balance at the top of your project (web) or in Profile (iPhone)
 
-## The preview isn't loading
+**Request terminated** in the chat means that request stopped. Check the preview before you resend: part of the change may already be there. Don't send the same request many times, since each try can use credits.
 
-If the in-app preview is blank or stuck:
+## My preview is blank or stuck
 
-1. **Wait a moment** — complex apps may take a few seconds to load
-2. **Refresh the preview** — tap the refresh button in the preview area
-3. **Check the deploy status** — if your app is deployed, make sure the deployment is active
-4. **Try a different device** — test on the web app or scan the QR code on your phone
+First check which app is blank: the **Website** tab or the **iOS** tab.
+
+**Website**
+
+1. Click the reload button in the preview toolbar
+2. If a red error box shows, click **Add to Prompt to Fix** and send
+3. Still blank: open the menu next to your project name and click **Hard Restart**
+
+**iPhone app (simulator)**
+
+1. **Paused after 10 minutes idle to save your credits**: click **Resume simulator**
+2. **Out of credits**: add credits, then start the simulator again
+3. **No build**: click **Reload preview** to build it
+4. **Build failed** or stuck: click **Hard reset** next to the device. If it still fails, tell the agent "the build failed, please fix it"
+
+If the whole project shows **Project paused**, click **Resume**. Updating the Vibecode phone app doesn't change the cloud preview.
 
 ## Auth/login isn't working
 
@@ -82,6 +95,7 @@ For a native **iOS app** (Swift):
 2. **Check your Apple Developer membership**: installs and App Store uploads need the paid Apple Developer Program
 3. **Deploy your backend if prompted**: apps that use a backend need it deployed before installation or publication
 4. **Ask the agent**: paste the build error into the chat and ask it to fix the Xcode build
+5. **Apple sign-in, 403, or agreement errors**: see [Fix Apple Account Errors](/guides/apple-account-errors)
 
 See [Native iOS Apps](/getting-started/native-ios-apps) for the full process.
 
