@@ -167,7 +167,7 @@ Native iOS projects don't use Expo, and you don't need a Mac, because [Vibecode 
 </Steps>
 
 <Note>
-Vibecode builds iOS apps for iPhone and iPad. If your app supports iPad, Apple needs at least one 13-inch iPad screenshot. Vibecode's preview runs iPhone, not iPad, so the agent draws the iPad screenshot from your app's design. We wanted only real screenshots, so we asked the agent to make Mochi iPhone-only, which took one more cloud build of 4 minutes.
+Vibecode builds iOS apps for iPhone and iPad. If your app supports iPad, Apple needs at least one 13-inch iPad screenshot. The agent takes it from your real app on a 13-inch iPad Pro in the cloud simulator. You can try the iPad yourself: on the web, open **Device** in the preview toolbar and pick **iPad**. (When we published Mochi, the preview didn't have an iPad yet, so we made it iPhone-only, which took one more cloud build of 4 minutes.)
 </Note>
 
 ### How Long It Took
@@ -284,8 +284,9 @@ Besides the listing, Apple asks a few questions before it takes a new app. For i
 ## After You Submit
 
 - **Review:** see [How Long Does App Store Review Take?](https://www.vibecodeapp.com/app-store-review-time) for timelines and expedited reviews.
-- **Rejections:** paste Apple's message from App Store Connect into your project chat, ask the agent to fix it, and submit again. The [App Store rejections checklist](/guides/app-store-review-guidelines) covers the common reasons.
-- **Release:** if you chose manual release, click **Release This Version** in App Store Connect. Your app appears on the App Store shortly after.
+- **Follow the review in Vibecode:** for an iOS app, open **Publish** to see where your app is with Apple: **Waiting for Apple's review**, **Apple is reviewing it**, **Approved**, or **Live on the App Store**. Vibecode emails you when Apple sends the app back, approves it for you to release, or first puts it on the App Store.
+- **Rejections:** for an iOS app, **Publish** shows **Apple sent it back**. Click **Fix with AI** and the agent reads Apple's note and fixes the app, then click **Send it again**. **Read Apple's note** opens it in App Store Connect. For an existing Mobile app project, paste Apple's message from App Store Connect into your project chat and ask the agent to fix it. The [App Store rejections checklist](/guides/app-store-review-guidelines) covers the common reasons.
+- **Release:** if you chose manual release, **Publish** shows **Approved, waiting for you**. Click **Release This Version** in App Store Connect. Your app appears on the App Store shortly after.
 - **Updates:** make changes in Vibecode, then publish again. For an iOS app, open **Publish** and click **Publish a new version**. Vibecode builds your changes, raises the version number (`1.0` becomes `1.0.1`), keeps your listing and submits the update for review. For a Mobile app, start Expo Launch again with a higher version number. Every update goes through App Review.
 - **TestFlight:** builds that reach App Store Connect are available in [TestFlight](/guides/testflight), so you can share a beta before release.
 - **Keep your membership active:** if your Apple Developer membership expires, your apps are no longer available for download, and you can't submit new apps or updates ([Apple](https://developer.apple.com/support/renewal/)).
@@ -388,7 +389,7 @@ For Mobile app projects, run [Preflight](#run-preflight-first) before you submit
   </Accordion>
 
   <Accordion title="What happens if Apple rejects my app?">
-    Apple tells you which guideline the app didn't meet in App Store Connect. Fix the issue (paste the message into your project chat and ask the agent), then submit again. If you think the reviewer misunderstood your app, you can reply in App Store Connect or appeal to the App Review Board.
+    Apple tells you which guideline the app didn't meet in App Store Connect, and Vibecode emails you. For an iOS app, **Publish** shows **Apple sent it back**: click **Fix with AI** and the agent reads Apple's note and fixes the app, then click **Send it again**. For an existing Mobile app project, paste the message into your project chat and ask the agent to fix it, then submit again. If you think the reviewer misunderstood your app, you can reply in App Store Connect or appeal to the App Review Board.
   </Accordion>
 </AccordionGroup>
 
