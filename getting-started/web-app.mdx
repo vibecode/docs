@@ -26,7 +26,7 @@ Existing **Mobile app** (React Native and Expo) projects also open here, but new
   <img src="/images/screens/new-app-menu.png" alt="New app: pick Web app, iOS app, or Website & iOS" style={{ maxWidth: "285px" }} />
 </Frame>
 
-The platform picker only appears before a project is created.
+The platform picker only appears before a project is created. It only decides which app the agent builds first. To add the other app later, click the **Website** or **iOS** tab with a **+** in your project, then **Add website** or **Add iPhone app**. See [Multi-app projects](/getting-started/multi-app-projects).
 
 New to prompting? See [Creating Your First App](/getting-started/creating-first-app).
 
@@ -47,7 +47,7 @@ A project opens with the chat on the left and your app on the right.
 
 ### Preview
 
-What you see depends on the project type:
+What you see depends on the app. Use the **Website** and **iOS** tabs in your project to switch between apps:
 
 - **Web app**: a browser preview. Switch between **Desktop**, **Tablet**, and **Mobile** sizes, or open it in a new tab.
 - **Mobile app** (existing Expo projects): runs in the browser. Click **Open on mobile** for a QR code to preview it on your phone. You can also switch the simulator type to **iOS (beta)**.
@@ -59,7 +59,7 @@ Use the tab bar to switch between **Preview** and **Code**, or open tools like *
 
 - Your credit balance, shown in dollars. Click it to buy more credits, turn on auto reload, or redeem a promo code. See [Plans and Credits](/getting-started/plans-and-credits).
 - **MCP**: connect Claude Code, Codex, or Cursor to your project with the [Vibecode MCP](/guides/vibecode-mcp). It also has a small "Download code" link ([Download Code](/getting-started/download-code) is on Pro and Max plans)
-- **Share**: once your app is published, copy its link or share it (Mobile and Web apps). Before that, it asks you to publish first.
+- **Share**: share the app on the tab you're on. A website needs to be published first. See [Share Your App](/getting-started/sharing-app).
 - **Deploy** or **Publish**: see [Publish Your App](#publish-your-app)
 
 <Frame caption="Click your credit balance to buy credits, compare plans, or set up auto reload">
@@ -72,9 +72,9 @@ Your projects are listed on the **Workspaces** page. **Settings** is in the side
 
 ## Publish Your App
 
-The button in the top right depends on the project type:
+The button in the top right depends on which app you're looking at:
 
-| Project type | Button | What's inside |
+| App | Button | What's inside |
 |---|---|---|
 | **iOS app** | **Publish** | **Install** on your iPhone, or **Publish to App Store** |
 | **Mobile app** (existing Expo projects) | **Deploy** | **Submit to App Store**, and deploy your backend if your app has one |
@@ -100,7 +100,7 @@ Queued prompts run in order, one at a time, as each run finishes. They're saved 
 
 <Tip>After you send a prompt, Vibecode suggests keeping the tab open in the background and offers **Enable notifications**. Turn them on and your browser tells you when your app is ready. On desktop this shows as a pop-up message; in a phone browser, as a card above the prompt box.</Tip>
 
-On Web and Mobile apps, the agent may test your app itself. When it does, the preview shows **Agent is testing your app** and you can watch it work.
+On websites, the agent may test your app itself. When it does, the preview shows **Agent is testing your app** and you can watch it work.
 
 ## Next Steps
 

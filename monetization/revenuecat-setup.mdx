@@ -5,7 +5,7 @@ description: "Add subscriptions and in-app purchases to an iPhone app with Reven
 keywords: ["in app purchases", "how to add in app purchases", "revenuecat paywall", "add subscriptions to app", "revenuecat setup", "revenuecat pricing", "storekit subscriptions"]
 ---
 
-**To sell subscriptions or in-app purchases in an iPhone app, you use Apple's in-app purchase system (App Review Guideline 3.1.1 requires it for digital goods; US App Store apps may also link to a web checkout), create the products in App Store Connect, and show them on a paywall with clear prices and a Restore Purchases button.** Vibecode does most of this with [RevenueCat](https://www.revenuecat.com/), which handles purchases, receipts, and subscription status for you. In an **iOS app** (Swift) project, ask the agent for a subscription: it connects RevenueCat, creates the products in App Store Connect, builds the paywall, and tests a purchase in the cloud simulator. In a **Mobile app** (React Native) project, connect RevenueCat in the **Payment** tab, then ask the agent to create your products and paywall. RevenueCat is free up to $2,500 in monthly tracked revenue, then 1% of tracked revenue.
+**To sell subscriptions or in-app purchases in an iPhone app, you use Apple's in-app purchase system (App Review Guideline 3.1.1 requires it for digital goods; US App Store apps may also link to a web checkout), create the products in App Store Connect, and show them on a paywall with clear prices and a Restore Purchases button.** Vibecode does most of this with [RevenueCat](https://www.revenuecat.com/), which handles purchases, receipts, and subscription status for you. In an **iOS app** (Swift) project, ask the agent for a subscription: it connects RevenueCat, creates the products in App Store Connect, builds the paywall, and tests a purchase in the cloud simulator. In an existing Expo (React Native) project, connect RevenueCat in the **Payment** tab, then ask the agent to create your products and paywall. RevenueCat is free up to $2,500 in monthly tracked revenue, then 1% of tracked revenue.
 
 <Info>
   **iOS app** (Swift) projects: ask the agent in chat, as described in [iOS App Projects](#ios-app-swift-projects). Existing **Mobile app** (React Native) projects: follow the [Payment tab steps](#mobile-app-react-native-projects). Charging on the web? Use [Stripe](/monetization/stripe-setup) instead.
@@ -314,7 +314,7 @@ To fix this:
   </Accordion>
 
   <Accordion title="Can I test purchases without being charged?">
-    Yes. Purchases in TestFlight and development builds use Apple's sandbox, so nobody is charged. In iOS app projects, purchases in the cloud simulator are free too, and the agent can set up a sandbox test account for your iPhone. In Mobile app projects, create a sandbox tester in App Store Connect under **Users and Access → Sandbox** and sign in with it on your test device.
+    Yes. Purchases in TestFlight and development builds use Apple's sandbox, so nobody is charged. In iOS app projects, purchases in the cloud simulator are free too, and the agent can set up a sandbox test account for your iPhone. In existing Expo projects, create a sandbox tester in App Store Connect under **Users and Access → Sandbox** and sign in with it on your test device.
   </Accordion>
 
   <Accordion title="Why aren't my products showing up?">

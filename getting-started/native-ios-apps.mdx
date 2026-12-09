@@ -28,6 +28,8 @@ You choose what to start with when you create a project:
 
 Pick **iOS app** when you want a real native iPhone app that looks and feels like one, and **Website & iOS** when you want both. Vibecode no longer starts new React Native (Expo) projects; existing **Mobile app** projects still open, edit, and publish. For how Swift compares to React Native, see [Swift vs React Native](/guides/swift-vs-react-native).
 
+You can add the other app later in the same project. See [Multi-app projects](/getting-started/multi-app-projects).
+
 ## Create a Native iOS App
 
 **On the web:** click **New app** and choose **iOS app** ("Native apps for iPhone, iPhone Duo and iPad, ready for the App Store"). You can also switch the platform picker in the prompt box to **iOS** before you send your first prompt.
@@ -115,7 +117,7 @@ To see, replace, or disconnect your Apple credentials later, open **Settings** o
 
 ## Publish to the App Store
 
-Native iOS projects don't use Expo. Vibecode builds, signs, and uploads the app to Apple itself.
+Vibecode builds, signs, and uploads the app to Apple itself.
 
 <Frame caption="The Publish menu for a native iOS project">
   <img src="/images/screens/publish-menu-ios.png" alt="The Publish menu for a native iOS project" style={{ maxWidth: "500px" }} />
@@ -140,6 +142,10 @@ Ask the agent to add a subscription, for example "Add a monthly and a yearly pla
 ## Your Code
 
 Native iOS projects are standard Xcode projects that use Swift Package Manager for dependencies. On the Pro and Max plans you can [download the code](/getting-started/download-code) from the web app, then open it in Xcode.
+
+## Copies of an iPhone App
+
+When you remix or duplicate a project with an iPhone app, the copy gets its own iPhone app identity. It doesn't keep the original's App Store setup (bundle ID and RevenueCat), and sets up its own when you publish it.
 
 ## What's Different From Existing Mobile App Projects
 

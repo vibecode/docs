@@ -24,6 +24,7 @@
             "group": "Build Your First App",
             "pages": [
               "getting-started/creating-first-app",
+              "getting-started/multi-app-projects",
               "getting-started/native-ios-apps",
               "guides/install-swift-app-on-iphone",
               "guides/build-iphone-app-with-ai",
@@ -176,7 +177,7 @@
             "pages": ["deploying/guide", "deploying/custom-domain"]
           },
           {
-            "group": "Mobile Apps",
+            "group": "iPhone Apps",
             "pages": [
               "getting-started/sharing-app",
               "getting-started/home-screen-widgets",
@@ -199,7 +200,7 @@
         "groups": [
           {
             "group": "Help",
-            "pages": ["faqs", "troubleshooting", "support"]
+            "pages": ["faqs", "troubleshooting", "support", "guides/existing-expo-projects"]
           },
           {
             "group": "Community",

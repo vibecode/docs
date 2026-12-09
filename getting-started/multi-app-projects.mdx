@@ -1,0 +1,97 @@
+---
+title: "Multi-App Projects: A Website and an iPhone App in One Project"
+sidebarTitle: "Multi-app projects"
+description: "Every Vibecode project can hold a website and a native iPhone app that share one backend. Pick which one to build first, and add the other any time."
+keywords: ["website and iphone app", "add a website to my app", "add an iphone app to my website", "vibecode multi-app", "swift vs react native"]
+---
+
+**A Vibecode project can hold a website and a native iPhone app, side by side, sharing one backend.** When you create a project, you pick which app the agent builds first. You can ask for the other one later, in the same project.
+
+## How It Works
+
+- The **website** is a React app in `webapp/`.
+- The **iPhone app** is a native Swift and SwiftUI app in `ios/`.
+- The **backend** (database, accounts, secret API keys, uploads) is a Bun server in `backend/`. Both apps call it. A new website starts without one: the agent adds a backend when the app needs it. A website with no backend publishes as a static site.
+- `vibecode.json` at the project root lists which apps the project has.
+
+You don't edit any of this by hand. The agent adds the apps and connects them.
+
+## Pick What to Build First
+
+On the web, click **New app** and choose **Web app**, **iOS app**, or **Website & iOS**. In the Vibecode iPhone app, tap **New project** and choose **Web project** or **iOS app**.
+
+This only decides what the agent builds first. It's not a permanent choice.
+
+## Add the Other App Later
+
+On the web, the app your project doesn't have yet shows a **+** on its tab (**Website** or **iOS**). Click it, then click **Add website** or **Add iPhone app**. You can also click one of the ideas there to put it in the chat box first.
+
+You can also ask in the project chat, for example:
+
+> Add a website for this app.
+
+> Add an iPhone app for this project.
+
+The agent adds the new app and connects it to the same backend, so accounts and data are shared. It takes a few minutes.
+
+## The Website and iOS Tabs
+
+On the web, every project shows a **Website** tab and an **iOS** tab. Use them to move between the apps. A project with both reopens on the tab you used last.
+
+| | **Website** | **iOS** |
+|---|---|---|
+| Preview | Browser preview | [Cloud iOS Simulator](/getting-started/native-ios-apps#how-the-preview-works) |
+| Put it live | **Deploy** to a `yourapp.vibecode.run` URL or [your own domain](/deploying/custom-domain) | [Install on iPhone](/guides/install-swift-app-on-iphone), [TestFlight](/guides/testflight), or [Publish to App Store](/getting-started/deploy-app-store) |
+| Share | **Share** the website's link, with optional password protection | **Share** makes a public page where people can see the app and remix it. To let others install it, use [TestFlight](/guides/testflight) |
+| Payments | [Stripe](/monetization/stripe-setup) | [RevenueCat](/monetization/revenuecat-setup#ios-app-swift-projects) |
+| Also here | Env vars, logs | Env vars, logs |
+
+## iPhone App or Website?
+
+- **iPhone app**: a real native app in Swift and SwiftUI. Best for the App Store, notifications, haptics, the camera, and in-app purchases. Runs on iPhone and iPad.
+- **Website**: runs in any browser, on any computer or phone. Best for something people open from a link, or for Android users.
+
+You don't have to choose. Many projects have both.
+
+## Android
+
+Vibecode doesn't build Android apps. The website runs in any phone's browser, Android included, and Android users can add it to their Home Screen from Chrome.
+
+## Copies of a Project
+
+When you remix or duplicate a project with an iPhone app, the copy gets its own iPhone app identity. It doesn't keep the original's App Store setup (bundle ID and RevenueCat), and sets up its own when you publish it.
+
+## Projects With Only an iPhone App
+
+An iPhone app with no website and no backend has nothing to deploy, so **Deploy** is off and says **No backend to deploy**. Use **Install on iPhone** or **Publish to App Store** instead.
+
+## Older Projects
+
+Website and iPhone app projects in use were converted to multi-app projects, so you can add the other app to them too. Existing Expo (React Native) projects were not converted. See [Existing Expo projects](/guides/existing-expo-projects).
+
+## Frequently Asked Questions
+
+<AccordionGroup>
+  <Accordion title="Can I change my mind about what to build first?">
+    Yes. Add the other app at any time from its tab, or ask the agent.
+  </Accordion>
+
+  <Accordion title="Do the website and the iPhone app share data?">
+    Yes. They call the same backend, so accounts and data are the same in both.
+  </Accordion>
+
+  <Accordion title="Can I build a React Native or Expo app?">
+    No. New projects are a website and a native Swift iPhone app. For Expo projects you already have, see [Existing Expo projects](/guides/existing-expo-projects).
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Native iOS Apps" icon="mobile" href="/getting-started/native-ios-apps">
+    Preview, install, and publish your iPhone app
+  </Card>
+  <Card title="Web App" icon="globe" href="/getting-started/web-app">
+    Find your way around the workspace
+  </Card>
+</CardGroup>
