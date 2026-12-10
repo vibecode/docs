@@ -4,54 +4,60 @@ sidebarTitle: "Push to GitHub"
 description: "Ask the Vibecode agent to push a clean copy of your website or mobile app to a GitHub branch."
 ---
 
-You can ask the Vibecode agent to send a copy of your project's code to GitHub. Run the push again when you want to share an update. Changes you make on GitHub stay on GitHub until you bring them back separately.
+Ask the Vibecode agent to send a copy of your website or mobile app to GitHub. You can push updates whenever you're ready.
 
 ## What You Need
 
-- **A GitHub repository you can write to.** For a new project on GitHub, start with an empty repo and skip the README, license, and `.gitignore` options. Choose **Private** if you want to limit who can see your code. Copy the HTTPS address, such as `https://github.com/yourname/your-repo`.
-- **A fine-grained GitHub personal access token.** The agent uses it to authenticate the push. Create it when you're ready to push, after you've reviewed the files.
+A GitHub repository you can write to. If you're creating one, start with an empty repo and skip the README, license, and `.gitignore` options. Choose **Private** if you want to limit who can see your code. Copy the repository URL, such as `https://github.com/yourname/your-repo`.
 
 ## Prepare and Push Your Code
 
 <Steps>
   <Step title="Prepare a clean copy">
-    Open the project in Vibecode and paste this prompt. In both prompts, replace the example URL and branch name with your own. For your first push, pick a branch name the repository doesn't use, such as `vibecode-project`.
+    Open your project in Vibecode and paste this prompt into chat. Replace the example URL with your repository URL. For your first push, use a new branch name, like `vibe-code-project`. Use the same URL and branch name in both prompts.
 
     ```text
-    Prepare a clean copy of this project for https://github.com/yourname/your-repo on branch vibecode-project. Work in a separate export folder and leave the Vibecode project's files and Git settings alone. Copy only source and other files needed to build the project. Exclude the Vibecode Git history, real .env files, credentials, and local data. Check the files you plan to push for secrets. Tell me the branch and summarize the files without showing any secret values. Wait for me before pushing.
+    Prepare this project for GitHub: https://github.com/yourname/your-repo, branch vibe-code-project. Make a separate copy of the files needed to build it. Leave my Vibecode project and Git settings alone. Exclude the Vibecode Git history, real .env files, credentials, and local data. Check the copy for secrets and summarize what will go to GitHub without showing any secret values. Wait for me before pushing.
     ```
 
     <Warning>
-      Vibecode can track `.env` files in its own Git history. A `.gitignore` entry or a deletion in the latest commit won't remove a tracked secret from earlier commits. Review the clean copy before pushing, even if the GitHub repository is private.
+      Review the copy before pushing, even to a private repo. Older commits in your Vibecode project can contain secrets from `.env` files.
     </Warning>
   </Step>
-  <Step title="Create a token for this repository">
-    In GitHub, open **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**. Choose the repository's owner, select **Only select repositories**, and choose your repo. Give **Contents** the **Read and write** permission and choose a short expiration, such as 7 days. Copy the token when GitHub shows it. See [GitHub's token guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token).
+  <Step title="Create a GitHub access token">
+    Open [GitHub's fine-grained token settings](https://github.com/settings/personal-access-tokens) and click **Generate new token**.
+
+    1. Give it a name, like `Vibecode`, and pick an expiration, like **30 days**. The description is optional.
+    2. Under **Resource owner**, choose the account or organization that owns your repo. Under **Repository access**, choose **Only select repositories** and select your repo.
+    3. Click **Add permissions**, choose **Contents**, and set it to **Read and write**.
+    4. Click **Generate token** and copy it. GitHub shows the token only once.
+
+    ![GitHub repository permissions with Contents set to Read and write](/getting-started/push-to-github/github-contents-permission.png)
   </Step>
   <Step title="Add the token in Env Vars">
-    Ask the Vibecode agent to open the **Env Vars** card for a backend variable named `GITHUB_PUSH_TOKEN`. If your project has no backend and the card needs one, ask the agent to add a backend first. That backend gives you a server-side place to enter the token.
-
-    Paste the token into the card and save it. Keep the value out of chat and out of website or mobile app code. If you added a backend just to hold the token, leave that backend out of the export. You can keep the token saved here for future pushes to the same repository until it expires or you revoke it.
-  </Step>
-  <Step title="Push to your branch">
-    Once you've reviewed the copy, ask the agent to push it.
+    In Vibecode, open **Env Vars**, select **Backend**, and add a variable with this name.
 
     ```text
-    Push the reviewed copy to https://github.com/yourname/your-repo on branch vibecode-project. For a first export, start a fresh Git history and stop if the branch name is already taken. For an update, build on the latest commit of the previous export and preserve its history. Use GITHUB_PUSH_TOKEN only for temporary HTTPS authentication. Keep the token out of the remote URL, Git config, logs, and all commits. Check every new commit for secrets before pushing and stop if you find any. Push only to vibecode-project. If Git rejects the push, stop and explain why. Never force-push. Verify the branch on GitHub and send me its link.
+    GITHUB_PUSH_TOKEN
     ```
+
+    Paste your GitHub token as the value and save it. Keep the token out of chat and frontend code. If **Backend** isn't available, ask the agent to add a backend and leave it out of the GitHub copy if it's only for the token.
+  </Step>
+  <Step title="Push to GitHub">
+    Once you've reviewed the copy, paste this prompt into Vibecode with your repository URL and branch name.
+
+    ```text
+    Push the reviewed copy to GitHub: https://github.com/yourname/your-repo, branch vibe-code-project. For the first push, start a fresh Git history and stop if that branch already exists. For an update, build on the latest commit of the previous export, show me the changes, and wait for my approval. Use GITHUB_PUSH_TOKEN only for temporary HTTPS authentication. Keep it out of the remote URL, Git config, logs, and commits. Check every new commit for secrets and stop if you find any. Push only to the branch I named. Never force-push. If Git rejects the push, tell me why. Verify the branch on GitHub and send me the link.
+    ```
+
+    Open the link to see your code on GitHub.
   </Step>
 </Steps>
 
-## Review Your Push on GitHub
-
-Open the branch link and review the files. If this was the first push to an empty repo, GitHub uses that first branch as the [default branch](https://docs.github.com/en/pull-requests/reference/branches#about-the-default-branch). If the branches share a common commit, you can open a pull request to review your changes. If the branches started from separate histories, GitHub can't open a pull request between them. Review the export branch on its own before deciding which files to bring over.
-
 ## Push an Update or Create a Release
 
-When your project is ready for another update, use the prepare and push prompts again with the same repository and branch. Tell the agent this is an update and to use your saved `GITHUB_PUSH_TOKEN`. Ask it to show you the diff against the latest GitHub commit before it pushes. If someone edited files on GitHub, review those edits before approving the push. If your token has expired or been revoked, create a replacement and update it in Env Vars.
+For an update, reuse both prompts with the same repo and branch. Tell the agent this is an update, then review the changes before approving the push. Keep using the token saved in **Env Vars** until it expires or you [revoke it on GitHub](https://github.com/settings/personal-access-tokens).
 
 For a versioned release, choose the reviewed commit in GitHub when you [create a release and tag](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release).
-
-You can revoke the token at any time in GitHub under **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
 
 If a token or another secret appears in a GitHub commit, revoke or rotate it right away. Follow [GitHub's steps for removing sensitive data from history](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
