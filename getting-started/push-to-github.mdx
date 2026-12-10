@@ -31,7 +31,7 @@ You can ask the Vibecode agent to send a copy of your project's code to GitHub. 
   <Step title="Add the token in Env Vars">
     Ask the Vibecode agent to open the **Env Vars** card for a backend variable named `GITHUB_PUSH_TOKEN`. If your project has no backend and the card needs one, ask the agent to add a backend first. That backend gives you a server-side place to enter the token.
 
-    Paste the token into the card and save it. Keep the value out of chat and out of website or mobile app code. If you added a backend just to hold the token, leave that backend out of the export.
+    Paste the token into the card and save it. Keep the value out of chat and out of website or mobile app code. If you added a backend just to hold the token, leave that backend out of the export. You can keep the token saved here for future pushes to the same repository until it expires or you revoke it.
   </Step>
   <Step title="Push to your branch">
     Once you've reviewed the copy, ask the agent to push it.
@@ -48,12 +48,10 @@ Open the branch link and review the files. If this was the first push to an empt
 
 ## Push an Update or Create a Release
 
-When your project is ready for another update, repeat the steps with the same repository and branch. Tell the agent this is an update, and ask it to show you the diff against the latest GitHub commit before it pushes. If someone edited files on GitHub, review those edits before approving the push.
+When your project is ready for another update, use the prepare and push prompts again with the same repository and branch. Tell the agent this is an update and to use your saved `GITHUB_PUSH_TOKEN`. Ask it to show you the diff against the latest GitHub commit before it pushes. If someone edited files on GitHub, review those edits before approving the push. If your token has expired or been revoked, create a replacement and update it in Env Vars.
 
 For a versioned release, choose the reviewed commit in GitHub when you [create a release and tag](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release).
 
-## Remove the Token
-
-When you're done, delete the token in GitHub under **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**. Then remove `GITHUB_PUSH_TOKEN` from Vibecode's backend Env Vars and verify the entry is gone. If you added a backend just for this push, you can leave it unused or remove it if nothing else depends on it.
+You can revoke the token at any time in GitHub under **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
 
 If a token or another secret appears in a GitHub commit, revoke or rotate it right away. Follow [GitHub's steps for removing sensitive data from history](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
