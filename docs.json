@@ -42,7 +42,7 @@
           },
           {
             "group": "Vibecode Tools",
-            "pages": ["getting-started/pinch-to-build", "getting-started/work-from-ai-tools", "getting-started/download-code"]
+            "pages": ["getting-started/pinch-to-build", "getting-started/work-from-ai-tools", "getting-started/download-code", "getting-started/push-to-github"]
           },
           {
             "group": "Prompt Templates",
