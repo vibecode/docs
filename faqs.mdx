@@ -61,7 +61,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
     It depends on the platform you pick when you create a project:
     - **iOS app**: a [native Swift and SwiftUI app](/getting-started/native-ios-apps) for iPhone and iPad. No React Native. It runs on Apple devices only.
     - **Web app**: runs in any browser, on iPhone, Android, and computers.
-    - **Website & iOS**: both in one project. You can also add the other app later. See [Multi-app projects](/getting-started/multi-app-projects).
+    - **Both**: start with one, then add the other app to the same project later. See [Multi-app projects](/getting-started/multi-app-projects).
 
     Vibecode no longer starts new React Native (Expo) projects, which ran on both iOS and Android. Existing **Mobile app** (Expo) projects still open, edit, and publish.
   </Accordion>
@@ -156,7 +156,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
   </Accordion>
 
   <Accordion title="Are Vibecode apps actually native iOS/Android apps? Or is it just web apps?">
-    Both, and you choose. Choose **iOS app** and Vibecode writes a real [native Swift and SwiftUI app](/getting-started/native-ios-apps) for iPhone and iPad, compiled with Xcode, with no React Native or web view in between. It has full access to native device features (camera, sensors, notifications) and can be published to the App Store. Choose **Web app** for a website that runs in any browser, Android phones included. **Website & iOS** gives you both in one project.
+    Both, and you choose. Choose **iOS app** and Vibecode writes a real [native Swift and SwiftUI app](/getting-started/native-ios-apps) for iPhone and iPad, compiled with Xcode, with no React Native or web view in between. It has full access to native device features (camera, sensors, notifications) and can be published to the App Store. Choose **Web app** for a website that runs in any browser, Android phones included. To get both, start with one and add the other to the same project later.
   </Accordion>
 
   <Accordion title="Is Vibecode React Native or native Swift?">
@@ -166,14 +166,9 @@ Find answers to common questions about Vibecode, our features, and how to get th
   <Accordion title="How do native iOS apps run without running code on my device?">
     While you build, your Swift app is compiled and runs in an iOS Simulator in the cloud. What you see in the browser or the Vibecode app is a live video stream of that simulator, and your taps are sent back to it. No app code runs on your phone.
 
-    To put the app on your own iPhone, you need a paid Apple Developer Program membership. Click **Publish**, choose **Install**, and follow the steps:
+    To put the app on your own iPhone, a free Apple ID is enough. You install it with Vibecode Connect. Each install lasts 7 days, you can have up to 3 of these apps on one iPhone, and builds use credits. The paid Apple Developer Program ($99/year) is only needed for the App Store and TestFlight.
 
-    1. Sign in with your Apple ID (or add an App Store Connect API key) so Vibecode can sign with your Apple Developer account.
-    2. Register your iPhone: scan the QR code with it, or tap **Register this iPhone** if you're already on it. The build can't start until a device is registered.
-    3. Click **Build and install**, then open the install link on your iPhone.
-    4. If iOS says the app needs Developer Mode, turn it on in **Settings → Privacy & Security → Developer Mode** and restart your iPhone.
-
-    See [Native iOS Apps](/getting-started/native-ios-apps#install-on-your-iphone) for the full walkthrough.
+    See [Install on Your iPhone](/guides/install-swift-app-on-iphone) for the steps.
   </Accordion>
 
   <Accordion title="Can I use Vibecode to build a web app?">

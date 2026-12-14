@@ -145,6 +145,16 @@ Once verified, you'll see a confirmation banner showing the domain is routed cor
   className="rounded-lg"
 />
 
+## Websites Without a Backend
+
+A website with no backend publishes as a static site. Its custom domain works a little differently:
+
+- **Price:** $10/month per site (some countries see a local price). Your free `*.web.vibecode.run` address stays free. In the **Domain** tab, click **Subscribe**, pay, then add your domain.
+- **DNS records:** point the domain to `sites.web.vibecode.run` with a CNAME (or ALIAS for a root domain). Also add the `_vibecode-verify` TXT record shown in the **Domain** tab. It proves the domain is yours.
+- **Going live:** the domain works as soon as it's verified. You don't need to deploy again.
+
+You need to publish the site before you can add a domain.
+
 ## Troubleshooting
 
 <img
