@@ -9,7 +9,7 @@ Apple’s $99 annual developer membership (US price) is still required to publis
 
 ## Before you start
 
-- Use an iPhone with **iOS 17 or later**, Wi-Fi, and a passcode. Allow time for one restart if Developer Mode is off.
+- Use an iPhone with **iOS 27 or later**, Wi-Fi, and a passcode. Connect installs on iOS 17 or later, but iOS shows **Pair with Vibecode** only on iOS 27 or later. To see your version, open **Settings → General → About**. Allow time for one restart if Developer Mode is off.
 - Open a native iOS project in [Vibecode](https://www.vibecodeapp.com/). You need a paid Vibecode plan and enough credits for a build.
 - Have your Apple ID and a trusted device handy for Apple’s verification code. Keep setup links, QR codes, and verification codes private.
 
@@ -37,7 +37,7 @@ Connect uses the VPN to let Vibecode pair with your phone and install builds. On
 ## 3. Pair in iPhone Settings
 
 1. Open **Settings → Privacy & Security → Developer Mode**. If Developer Mode is off, turn it on. Tap **Restart** and confirm **Turn On** after the phone restarts. Developer Mode allows development apps to run on your phone. Only enable it on a device where you intend to test them.
-2. Rejoin Wi-Fi and check that Connect is on. Return to **Developer Mode**. Tap **Pair with Vibecode**, then **Pair**.
+2. Rejoin Wi-Fi and check that Connect is on. Return to **Developer Mode**. Tap **Pair with Vibecode**, then **Pair**. If you don’t see it, read [Pair with Vibecode is missing](#pair-with-vibecode-is-missing).
 3. Enter your iPhone unlock passcode when iOS asks. At the next prompt, enter the six-digit **Vibecode** code from Connect or the project’s install panel. You can switch to Connect and tap **Copy Code**.
 4. Wait for **Your iPhone is paired** in Connect. The web panel should say **Paired and connected**.
 
@@ -71,6 +71,17 @@ Return to the install panel and select **Get a new code if this one doesn’t wo
 ### Connect is on, but the phone isn’t paired
 
 The VPN switch only confirms the connection. Check Wi-Fi, turn off any other VPN if you can, and open Connect again. Return to **Developer Mode** and tap **Pair with Vibecode** for a fresh pairing code. If Developer Mode is missing, start setup in Connect first, then reopen Settings.
+
+### Pair with Vibecode is missing
+
+Connect can say **Ready to pair** while **Developer Mode** shows only its switch. **Ready to pair** means Connect is announcing Vibecode on your Wi-Fi. It doesn’t check your iOS version.
+
+1. Open **Settings → General → About** and find **iOS Version**. iOS shows **Pair with Vibecode** only on iOS 27 or later.
+2. If your version is earlier than 27, open **Settings → General → Software Update**. If iOS 27 or later is available for your iPhone, install it. If your iPhone can’t update to iOS 27 or later, Connect can’t pair it.
+3. On iOS 27 or later, stay on Wi-Fi and open Connect. Check that Connect is on and says **Ready to pair**. If it says **Connect to Wi-Fi**, join a Wi-Fi network.
+4. Open **Settings → Privacy & Security → Developer Mode** again and look for **Pair with Vibecode**.
+
+You don’t need to change **Settings → Privacy & Security → Local Network**. Connect doesn’t need that permission, so it might not appear in that list.
 
 ### The wrong phone appears or pairing still fails
 
