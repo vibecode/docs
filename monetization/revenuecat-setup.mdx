@@ -1,348 +1,327 @@
 ---
-title: "How to Add In-App Purchases and Subscriptions to Your App (RevenueCat)"
+title: "How to Add In-App Purchases to an iOS App"
 sidebarTitle: "In-App Purchases (RevenueCat)"
-description: "Add subscriptions and in-app purchases to an iPhone app with RevenueCat: connect your account, have the AI create products and a paywall, sync them to App Store Connect, and test. Includes Apple's paywall rules, costs, and fixes for products that don't show up."
-keywords: ["in app purchases", "how to add in app purchases", "revenuecat paywall", "add subscriptions to app", "revenuecat setup", "revenuecat pricing", "storekit subscriptions"]
+description: "Add in-app purchases to an iOS app with no code: ask Vibecode's agent. It sets up RevenueCat, your paywall and App Store Connect, then tests a purchase."
+keywords: ["in app purchases", "how to add in app purchases", "how to add in app purchases to an ios app", "in app purchase ios tutorial", "in-app purchases no code", "add subscriptions to iphone app", "revenuecat setup", "revenuecat paywall", "revenuecat pricing", "app store connect in app purchase missing metadata", "storekit or revenuecat"]
 ---
 
-**To sell subscriptions or in-app purchases in an iPhone app, you use Apple's in-app purchase system (App Review Guideline 3.1.1 requires it for digital goods; US App Store apps may also link to a web checkout), create the products in App Store Connect, and show them on a paywall with clear prices and a Restore Purchases button.** Vibecode does most of this with [RevenueCat](https://www.revenuecat.com/), which handles purchases, receipts, and subscription status for you. In an **iOS app** (Swift) project, ask the agent for a subscription: it connects RevenueCat, creates the products in App Store Connect, builds the paywall, and tests a purchase in the cloud simulator. In an existing Expo (React Native) project, connect RevenueCat in the **Payment** tab, then ask the agent to create your products and paywall. RevenueCat is free up to $2,500 in monthly tracked revenue, then 1% of tracked revenue.
+<Tip>
+**TL;DR:** To add in-app purchases, tell Vibecode's agent what you want to sell, in plain words. It sets up RevenueCat, builds your paywall and tests a purchase in the cloud simulator. In an iOS app, you never write code or copy an API key.
 
-<Info>
-  **iOS app** (Swift) projects: ask the agent in chat, as described in [iOS App Projects](#ios-app-swift-projects). Existing **Mobile app** (React Native) projects: follow the [Payment tab steps](#mobile-app-react-native-projects). Charging on the web? Use [Stripe](/monetization/stripe-setup) instead.
-</Info>
+- **What you need:** a paid Vibecode plan, an Apple Developer Program membership ($99 a year) and a free RevenueCat account.
+- **Our test:** one prompt turned Breathe, our meditation app, into a subscription app in 16 minutes. Its plans are $9.99 a month or $39.99 a year.
+- **What you do:** one Apple sign-in, then tax and banking in App Store Connect.
+- **What it costs:** RevenueCat is free until your app makes $2,500 a month in tracked revenue, then 1%. Apple takes 15% in its Small Business Program.
+</Tip>
 
-## In-App Purchases at a Glance
+**To add in-app purchases to a native Swift iPhone app without coding, ask Vibecode's agent in plain words.** It creates your products in App Store Connect, builds the paywall and connects [RevenueCat](https://www.revenuecat.com/), which tracks who has paid. Apple requires its own in-app purchase for digital goods ([guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase)).
 
-| | What it is | Where |
-|---|---|---|
-| **Apple Developer Program** | Required to sell anything on the App Store | $99/year ([enroll](/guides/apple-developer-account)) |
-| **Paid Apps Agreement, tax, and banking** | Must be active before purchases work on a phone, in TestFlight, or on the App Store | App Store Connect → **Business** |
-| **RevenueCat account** | Handles purchases, receipts, and subscriber status | Free up to $2,500 monthly tracked revenue, then 1% ([pricing](https://www.revenuecat.com/pricing/)) |
-| **Products** | Your subscriptions and one-time purchases | Created by the agent in RevenueCat and App Store Connect |
-| **Paywall** | The screen that shows your offers | Built by the agent in your app |
-| **Apple's commission** | Apple's share of each sale | 15% in the App Store Small Business Program (up to $1 million a year in proceeds), the standard rate above that |
+Have an existing Expo (React Native) project? Follow the [Payment tab steps](#mobile-app-react-native-projects).
 
-<iframe src="https://www.youtube.com/embed/WcpOuc9TMp8" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+<Frame caption="Our test: Breathe's paywall, Apple's test purchase sheet, then the sleep story it opens">
+  <video autoPlay muted loop playsInline controls preload="metadata" className="w-full rounded-xl" style={{ maxWidth: "300px" }} poster="/images/videos/breathe-subscription-poster.jpg" src="/images/videos/breathe-subscription.mp4" />
+</Frame>
 
-## iOS App (Swift) Projects
+Want to try it on a real app? [Remix Breathe](https://www.vibecodeapp.com/templates/breathe), our meditation app, and paste the prompt below to watch the agent build the paywall. Free to remix.
 
-In a native **iOS app** project, the agent sets up subscriptions from one message. Say what you want to sell, for example:
+## iOS app (Swift) projects
 
-```text Example prompt wrap
-Add a monthly and a yearly subscription with a 7-day free trial, and a paywall for the premium features.
+In an iOS app project, the agent sets up subscriptions from one message. This is the one we sent to Breathe:
+
+```text Our prompt wrap
+Add a monthly and a yearly subscription with a 7-day free trial, and a paywall that unlocks the sleep stories and soundscapes.
 ```
 
-You need a paid Vibecode plan, an [Apple Developer Program](/guides/apple-developer-account) membership, and a RevenueCat account, which you can create in RevenueCat's own sign-in window. The agent then:
+You need a paid Vibecode plan, an [Apple Developer Program](/guides/apple-developer-account) membership ($99 a year) and a free RevenueCat account.
 
-1. **Connects RevenueCat.** If your account isn't connected yet, it shows a link. Sign in or sign up in RevenueCat's window, and the agent carries on by itself. You never copy an API key.
-2. **Picks the plans and prices** from your app and tells you what it chose and why, unless you asked to review them first. You can change prices, trials, and plans later.
-3. **Creates the products in App Store Connect:** the subscription group, each subscription's price and trial (available worldwide unless you say otherwise), and the review screenshot of your paywall. If it needs your Apple account, it sends a secure Apple sign-in link once.
-4. **Links RevenueCat to Apple** by creating Apple's In-App Purchase key and uploading it to RevenueCat. The key files never enter your project.
-5. **Sets up RevenueCat:** the products, an entitlement (the access a purchase gives, such as `premium`), an offering with your plans, and the paywall.
-6. **Adds it to your app:** the RevenueCat Swift packages, the paywall, premium features that switch on with the entitlement, **Restore Purchases**, and **Manage Subscription**.
-7. **Tests a purchase in the cloud simulator**, with Apple's real purchase sheet in Apple's free test environment. It checks that buying turns on premium, that access survives a relaunch, and that restoring works.
+### How the agent sets up RevenueCat and your paywall
 
-<Tip>You can also start in the **Payment** tab: click **Connect RevenueCat**, and setup uses the bundle ID from your Xcode project.</Tip>
+1. **Connects RevenueCat.** If it isn't connected yet, a **Connect** button shows above the chat. Sign in or sign up in RevenueCat's window, and the agent picks up where it left off. You never copy an API key.
+2. **Picks your plans and prices** from what apps like yours charge, and tells you why. For Breathe it chose $9.99 a month and $39.99 a year. You can change prices, trials and plans later.
+3. **Sets up RevenueCat.** It creates your products and an entitlement (the access a purchase gives, like `premium`). It also makes an offering: the set of plans your paywall shows.
+4. **Builds it into your app:** the paywall, a lock on each premium feature, **Restore Purchases** and **Manage Subscription**.
+5. **Asks you to sign in to Apple once.** A **Sign in** button shows above the chat. Then the agent creates your app, subscriptions, prices and trial in App Store Connect. It also uploads a screenshot of your paywall for App Review.
+6. **Links RevenueCat to Apple** with an In-App Purchase key it creates and uploads for you. The key files never enter your project.
+7. **Tests a purchase in the cloud simulator** with Apple's own purchase sheet. It checks that buying turns premium on, that access lasts after a relaunch, and that restoring works.
 
-### What's Left for You
+<Frame caption="The agent asks for one Apple sign-in, then creates your app and subscriptions in App Store Connect">
+  ![The Breathe chat in Vibecode with the agent's plan for App Store Connect and a Sign in to Apple to finish App Store setup bar with a Sign in button](/images/revenuecat/apple-sign-in-bar.webp)
+</Frame>
 
-- **Tax and banking.** Apple won't sell your subscriptions until the **Paid Apps Agreement**, tax forms, and bank account are done in App Store Connect under **Business**. If the agreement is waiting, the agent accepts it with your connected Apple account. Tax and banking are yours, and the agent walks you through each field.
-- **Trying it on your iPhone (optional).** Ask the agent. It sets up an Apple sandbox test account for you, and you install the app with **Publish → Install**.
-- **Publishing.** When you submit the app, the agent sends your subscriptions to App Review together with that version.
+### Our test: Breathe
 
-### Where Purchases Cost Money
+On December 20, 2026, we remixed Breathe and sent the prompt above, on Claude Opus 5.5. The agent worked for 16 minutes and used $5.77 of credits.
+
+It picked $9.99 a month and $39.99 a year, from what health and wellness apps charge. Every sleep story and soundscape got a lock badge, while breathing, mood check-ins and streaks stay free.
+
+The paywall shows yearly first with "Save 66%", then monthly, with Restore Purchases, Terms and Privacy links. A new Premium screen shows your plan, with Manage Subscription. Next, one Apple sign-in lets the agent add the app, subscriptions and 7-day trial to App Store Connect.
+
+<Frame caption="Tapping a locked story opens the paywall, with the agent's prices">
+  ![Breathe's Sleep tab with a lock on The Lighthouse Keeper's Play button, next to the paywall with a yearly plan at $39.99 and a monthly plan at $9.99](/images/revenuecat/breathe-locked-and-paywall.webp)
+</Frame>
+
+Then we bought the yearly plan in the cloud simulator. Apple's test sheet showed $39.99 per year and said we wouldn't be charged. After "You're all set", the story started playing.
+
+<Frame caption="Apple's test purchase sheet, then the sleep story playing">
+  ![Apple's test purchase sheet for $39.99 per year next to Breathe playing The Lighthouse Keeper after the purchase](/images/revenuecat/breathe-purchase-and-premium.webp)
+</Frame>
+
+<Tip>Ready to charge for your own iPhone app? [Build it on Vibecode](https://www.vibecodeapp.com/) by describing what you want. Then send a prompt like the one above, naming your own premium features.</Tip>
+
+### How to test in-app purchases for free
+
+Test in the cloud simulator, on your iPhone or in TestFlight. None of them charge you. Only the App Store version takes real money.
 
 | Where the app runs | What a purchase is |
 |---|---|
 | Cloud simulator | Apple's test environment, free |
-| Your iPhone, installed with **Publish → Install** | Apple's sandbox, free, using the sandbox test account |
+| Your iPhone, installed with **Publish → Install** | Apple's sandbox, free, with the sandbox test account |
 | [TestFlight](/guides/testflight) | Apple's sandbox, free, with the tester's own Apple ID |
 | App Store | Real money |
 
-## Mobile App (React Native) Projects
+### What's left for you
 
-<Note>This section is for existing **Mobile app** (React Native and Expo) projects only. New projects no longer start as Expo; in a new iPhone app, follow [iOS App Projects](#ios-app-swift-projects).</Note>
+- **One Apple sign-in.** It lets the agent work in App Store Connect for you.
+- **Tax and banking.** Apple won't sell subscriptions until you finish the **Paid Apps Agreement**, tax forms and bank details under **Business** in App Store Connect. The agent accepts the agreement for you and walks you through the rest one field at a time.
+- **Trying it on your iPhone (optional).** Ask the agent to set up an Apple sandbox account (a free test account, so Apple doesn't charge you). Then install the app with **Publish → Install**.
+- **Publishing.** When you [publish to the App Store](/getting-started/deploy-app-store), the agent sends your subscriptions to App Review with that version. For your first subscription, ask for manual release so you choose when it goes live.
 
-In a **Mobile app** project, you connect RevenueCat in the **Payment** tab and add Apple's keys in RevenueCat yourself.
+## The 4 types of in-app purchases
 
-### Before You Start
+In-app purchases come in four types. Here they are with Apple's own examples ([Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/)):
 
-You'll need the following:
+| Type | What it is | Apple's example |
+|---|---|---|
+| Auto-renewable subscription | Renews until the user cancels | A monthly plan in a streaming app |
+| Non-renewing subscription | Access for a set time, then it stops | One year of live gaming content |
+| Non-consumable | Bought once, never runs out | A race track in a racing game |
+| Consumable | Used up, then bought again | Fish food in a fishing game |
 
-- A paid [**Vibecode plan**](/getting-started/plans-and-credits) (Plus or higher)
-- [**RevenueCat Account**](https://www.revenuecat.com/) (sign up for free)
-- [**Apple Developer Program Membership**](https://developer.apple.com/programs/) ($99/year). See [How to Create an Apple Developer Account](/guides/apple-developer-account).
-- An existing **Mobile app** (React Native) project
+The agent sets up auto-renewable subscriptions. A lifetime purchase or coins is a separate product, so ask for it by name. [Start an iPhone app](https://www.vibecodeapp.com/ios-app-builder) and describe what you want to sell.
 
-### Step 1: Connect Your RevenueCat Account
+## StoreKit or RevenueCat?
 
-1. Open your project in Vibecode
-2. Click the **Payment** tab
-<img src="/payments/payments-tab.png" alt="Payment tab" style={{maxHeight: '250px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-3. Click **Connect RevenueCat**
-4. Sign into your RevenueCat account in the popup
-5. Authorize Vibecode to access your account
-6. You'll be redirected back automatically
+Both. Vibecode uses RevenueCat, which runs on top of [StoreKit](https://developer.apple.com/documentation/storekit), Apple's purchase code. So the agent sets up both.
 
-{/* TODO: Add screenshot of Payment tab with Connect RevenueCat button */}
+RevenueCat adds a dashboard and checks on top. It tracks who is subscribed, keeps each customer's purchase history and charts your revenue ([RevenueCat](https://www.revenuecat.com/platform/ios-in-app-purchases/)).
 
-<Tip>If the popup is blocked, check your browser's popup settings and try again.</Tip>
+## RevenueCat pricing and Apple's commission
 
-### Step 2: Configure Your App Identity
+RevenueCat is free until your app makes $2,500 a month in tracked revenue. Above that, it charges 1% of tracked revenue ([RevenueCat pricing](https://www.revenuecat.com/pricing/)).
 
-After connecting, you'll set up your app identity:
+Apple takes its own commission on top. You pay 15% once you join the [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/), if you made up to $1 million the year before. Outside it, you get 70% of a subscription's price in each subscriber's first year, and 85% after a year of paid service ([Apple](https://developer.apple.com/app-store/subscriptions/)).
 
-1. **Display Name** - Your app's name as it appears on the home screen
-2. **Bundle Identifier** - A unique identifier for your app (Vibecode auto-generates one)
+Vibecode's own plans are on the [pricing page](https://www.vibecodeapp.com/pricing). Any paid plan can add subscriptions.
 
-{/* TODO: Add screenshot of app identity configuration form */}
+## Apple's rules for in-app purchases and paywalls
 
-<Warning>Your Bundle Identifier cannot be changed after your first build. Choose carefully!</Warning>
+Apple checks these during App Review. Missing one can get your app rejected under [guideline 3.1](https://developer.apple.com/app-store/review/guidelines/#payments):
 
-Click **Continue** to complete the setup.
+- **Use Apple's in-app purchase for digital goods.** Subscriptions, in-game currencies and premium content go through Apple ([3.1.1](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase)). On the US App Store you can also link to web checkout. Elsewhere, only some countries allow it, and only with Apple's permission ([3.1.1(a)](https://developer.apple.com/app-store/review/guidelines/#3.1.1a)).
+- **Physical goods and services used outside the app** use other payment methods, such as Apple Pay or a card ([3.1.3(e)](https://developer.apple.com/app-store/review/guidelines/#3.1.3e)).
+- **Show clear prices.** Before someone subscribes, say what they get for the price ([3.1.2(c)](https://developer.apple.com/app-store/review/guidelines/#3.1.2c)).
+- **Include Restore Purchases.** People who reinstall or switch phones must be able to get back what they paid for.
+- **Subscriptions must last at least 7 days** and keep giving value ([3.1.2(a)](https://developer.apple.com/app-store/review/guidelines/#3.1.2a)).
+- **Link your privacy policy** inside the app and in your App Store listing ([5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1)). Breathe's paywall links its terms and privacy policy.
+- **Submit your products with the app.** Your first in-app purchase must go to review with a new version of your app ([Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/)).
 
-### Step 3: Configure RevenueCat Credentials
-
-<Note>This step is critical! Without these credentials, your in-app purchases will not work.</Note>
-
-For RevenueCat to communicate with App Store Connect, you need to set up two API keys in your RevenueCat dashboard:
-
-#### App Store Connect API Key
-
-1. Go to [App Store Connect](https://appstoreconnect.apple.com/) → **Users and Access** → **Integrations** → **App Store Connect API**
-2. Click **Generate API Key** with "App Manager" access level
-3. Download the `.p8` file (you can only download this once!)
-4. Note your **Issuer ID** from this page
-5. In RevenueCat, go to your app's settings and upload the `.p8` file
-6. Enter your Issuer ID and Vendor number (found in App Store Connect under **Payments and Financial Reports**)
-
-<Card title="App Store Connect API Key Configuration" icon="book" href="https://www.revenuecat.com/docs/service-credentials/itunesconnect-app-specific-shared-secret/app-store-connect-api-key-configuration">
-  Full Guide
-</Card>
-
-#### In-App Purchase Key
-
-1. Go to [App Store Connect](https://appstoreconnect.apple.com/) → **Users and Access** → **Integrations** → **In-App Purchase**
-2. Click **Generate In-App Purchase Key**
-3. Download the `.p8` file (you can only download this once!)
-4. In RevenueCat, upload this key in the **In-app purchase key configuration** section
-5. Add your Issuer ID and save
-
-<Card title="In-App Purchase Key Configuration" icon="book" href="https://www.revenuecat.com/docs/service-credentials/itunesconnect-app-specific-shared-secret/in-app-purchase-key-configuration">
-  In-App Purchase Key Configuration
-</Card>
-
-<Warning>The In-App Purchase key is required. Without it, transactions will fail to be recorded when using StoreKit 2.</Warning>
-
-### Step 4: Create Your Product with AI
-
-Ask the Vibecode AI to create your subscription or in-app purchase product:
-
-**Example prompts:**
-
-<CodeGroup>
-```text Monthly Subscription
-Create a monthly premium subscription for $4.99
-```
-```text Yearly with Trial
-Add a yearly subscription with a 7-day free trial
-```
-```text One-Time Purchase
-Create a one-time purchase to remove ads for $2.99
-```
-</CodeGroup>
-
-The AI will create the product in RevenueCat for you.
-
-{/* TODO: Add screenshot of AI chat creating a product */}
-
-### Step 5: Create a Paywall
-
-Ask the AI to create a paywall screen for your app:
-
-**Example prompts:**
-
-<CodeGroup>
-```text Basic Paywall
-Create a paywall screen showing my subscription options
-```
-```text Premium Upgrade
-Add a premium upgrade screen with monthly and yearly options
-```
-```text Feature Gate
-Show a paywall when users try to access pro features
-```
-</CodeGroup>
-
-<img src="/payments/paywall-example.png" alt="Paywall example" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-### Step 6: Test in Vibecode
-
-Before publishing, test your paywall inside Vibecode:
-
-1. Preview your app
-2. Navigate to where the paywall appears
-3. Verify the products display correctly
-4. Test the purchase flow
-
-<img src="/payments/test-store.png" alt="Test store" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-### Step 7: Sync Product with App Store Connect
-
-<Note>This step creates your product in App Store Connect. You must complete this before your app can accept real payments.</Note>
-
-Tell the AI to sync your product with App Store Connect:
-
-**Example prompts:**
-
-<CodeGroup>
-```text Sync Products
-Sync my RevenueCat products with App Store Connect
-```
-```text Publish Subscription
-Publish my subscription to App Store Connect
-```
-</CodeGroup>
-
-<img src="/payments/prompt-to-sync-products.png" alt="Sync products prompt" style={{maxHeight: '250px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-This creates the corresponding product in your App Store Connect account.
-
-### Step 8: Complete Product Setup in App Store Connect
-
-Your product was created but needs additional metadata before it can go live:
-
-1. Go to [App Store Connect](https://appstoreconnect.apple.com/)
-2. Click on your app in the bottom left
-3. Navigate to **Monetization** → **Subscriptions** (or **In-App Purchases**)
-4. Click on the subscription group that was created
-5. Select your product
-
-<img src="/payments/app-store-connect-subscriptions-page.png" alt="App Store Connect subscriptions page" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-#### Add Required Metadata
-
-For each product, you need to add:
-
-- **Display Name** - What users see during purchase
-- **Description** - Explain what the subscription includes
-- **Screenshot** - A screenshot showing your subscription in action
-
-<img src="/payments/asc-missing-metadata.png" alt="App Store Connect missing metadata" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-<img src="/payments/asc-paywall-screenshot.png" alt="App Store Connect paywall screenshot" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
-
-<Note>Your product will show "Missing Metadata" status until you add all required information including the screenshot.</Note>
-
-Once all metadata is complete, the status will change and your product is ready for submission.
-
-## Apple's Rules for In-App Purchases and Paywalls
-
-Apple checks these during App Review. Getting them wrong is a common reason for rejection under guideline 3.1:
-
-- **Use Apple's in-app purchase for digital goods.** Subscriptions, premium features, in-game currency, and content used inside the app go through Apple (3.1.1). On the US App Store you may also link to your own web checkout; elsewhere that needs an Apple entitlement (3.1.1(a)). Physical goods and real-world services, such as deliveries or rides, use other payment methods.
-- **Show clear prices and terms.** The paywall must say what the user gets, how much it costs, and how often they're billed.
-- **Include Restore Purchases.** Users who reinstall or switch devices must be able to get back what they paid for.
-- **Subscriptions must last at least 7 days** and provide ongoing value (3.1.2(a)).
-- **Link your terms of use and privacy policy** on the paywall and in your App Store listing.
-- **Submit your products with the app.** New in-app purchases must have complete metadata in App Store Connect and be submitted for review together with an app version.
-
-In existing Mobile app projects, the App Store [Preflight](/getting-started/deploy-app-store#run-preflight-first) check reviews your paywall for Restore Purchases, clear pricing, and non-Apple payment code before you submit. In iOS app projects, the agent validates your subscriptions in App Store Connect and fixes what Apple reports before it submits them. More in the [App Store rejections checklist](/guides/app-store-review-guidelines).
+In iOS app projects, the agent checks your subscriptions in App Store Connect and fixes what Apple reports before it submits them. In existing Mobile app projects, the App Store [Preflight](/getting-started/deploy-app-store#run-preflight-first) check reviews your paywall first. More in the [App Store rejections checklist](/guides/app-store-review-guidelines).
 
 ## Troubleshooting
 
-There are many common issues that can prevent your products from working correctly. Please go through all of them and make sure they do not impact you.
+### Product shows "Missing Metadata" in App Store Connect or RevenueCat
 
-**Can't connect to RevenueCat?**
-- Check that popups aren't blocked in your browser
-- Try refreshing the page and connecting again
-- Ensure you're signed into your RevenueCat account
+Missing Metadata means Apple still needs a field before the product can go to review. RevenueCat shows the App Store status it reads from App Store Connect, so the fix is the same. Each product needs a display name and description, a price, where it's sold, and a review screenshot.
 
-**Products not showing up?**
-- Click **Refresh** in the Payment Dashboard
-- Verify products are created in both App Store Connect and RevenueCat
-- Check that products are linked to the correct app in RevenueCat
+- In an iOS app project, ask the agent to finish the product. It fills in what's missing and uploads the paywall screenshot.
+- In a Mobile app project, open the product in App Store Connect, fill in the empty fields, and upload a screenshot of your paywall.
+- Changes can take up to an hour to show in Apple's sandbox ([Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/)).
 
-**Product shows "Missing Metadata"?**
-- Go to App Store Connect and add all required fields
-- Make sure to upload a screenshot for the product
-- Save your changes and the status will update
+### The agent says Apple's purchase-key limit is reached
 
-**Purchases failing in testing?**
-- Ensure you're using a valid Sandbox Tester account
-- Sign out of your regular Apple ID first
-- Check that your app's bundle ID matches App Store Connect
+Apple limits how many In-App Purchase keys a team can have. The agent lists your keys and asks which one to remove. Pick one, then confirm with the **Revoke** button above the chat. The agent never removes a key you didn't pick.
 
-**Products not appearing in TestFlight?**
+### Can't connect to RevenueCat
 
-When subscriptions or in-app purchase products don't appear in TestFlight, it's usually due to an incomplete setup in App Store Connect, such as missing legal entity information or unfinished agreements or tax information.
+- Check that your browser isn't blocking popups.
+- Refresh the page and connect again.
+- Make sure you're signed in to the RevenueCat account you want to use.
 
-<img src="/payments/asc-legal.png" alt="App Store Connect Business Agreements" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+### Products not showing up
 
-To fix this:
-- Go to [App Store Connect](https://appstoreconnect.apple.com/) → **Business** → **Agreements**
-- Ensure your **Paid Apps Agreement** is active (not "New")
-- Complete any pending legal entity information
-- Fill out all required tax and banking information
-- Make sure to also fill out all the metadata for your products in App Store Connect. You can do this by going to App -> Subscriptions -> Your Subscription -> Edit -> Metadata.
+- In an iOS app project, ask the agent to rebuild the preview. The simulator loads your products when the preview builds.
+- In a Mobile app project, click **Refresh** in the Payment tab.
+- Check that the products exist in both App Store Connect and RevenueCat.
+- Check that they're linked to the right app in RevenueCat.
 
-**Pending agreements blocking purchases?**
+### Purchases fail in testing
 
-If you see a yellow warning banner in App Store Connect about updated agreements, you must clear all pending agreements before RevenueCat can process purchases.
+- On a phone install, use an Apple sandbox test account. In an iOS app project, the agent can set one up for you.
+- On the iPhone, sign in to the test account under **Settings → Developer → Sandbox Apple Account**. Your own Apple ID stays signed in.
+- Check that your app's bundle ID matches the one in App Store Connect.
 
-<img src="/payments/asc-agreements.png" alt="App Store Connect pending agreements warning" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+### Products don't appear in TestFlight
 
-To fix this:
-- The **Account Holder** (not just any team member) must sign in to App Store Connect
-- Review and accept any updated license agreements shown in the yellow banner
-- Check **Business** → **Agreements** for any other pending agreements
-- Once all agreements are accepted, the yellow warning will disappear and purchases will work
+Usually App Store Connect setup isn't finished: a pending agreement, missing tax or banking details, or products with missing metadata.
 
-## Frequently Asked Questions
+<img src="/payments/asc-legal.png" alt="The Business section of App Store Connect, with agreements, tax and banking" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+To fix it:
+- In [App Store Connect](https://appstoreconnect.apple.com/), go to **Business → Agreements** and check that the **Paid Apps Agreement** is active, not "New".
+- Finish any legal entity, tax and banking details.
+- Fill in every product's metadata (see "Missing Metadata" above).
+
+### Pending agreements block purchases
+
+To offer in-app purchases, the **Account Holder** of your Apple team must sign the Paid Apps Agreement ([Apple](https://developer.apple.com/help/app-store-connect/manage-agreements/sign-and-update-agreements/)). A yellow banner in App Store Connect means an agreement is waiting.
+
+<img src="/payments/asc-agreements.png" alt="An App Store Connect banner asking you to review updated agreements" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+In an iOS app project, the agent accepts a pending Paid Apps Agreement for you. Otherwise, the Account Holder signs in to App Store Connect and accepts it under **Business**.
+
+Still stuck in an iOS app project? Ask the agent to check your App Store setup. It reads your agreement, tax and banking status from App Store Connect and tells you what's missing.
+
+## Mobile app (React Native) projects
+
+<Note>This section is for existing **Mobile app** (React Native and Expo) projects only. New projects no longer start as Expo. In a new iPhone app, follow [iOS app (Swift) projects](#ios-app-swift-projects).</Note>
+
+In a **Mobile app** project, you connect RevenueCat in the **Payment** tab and add Apple's keys in RevenueCat yourself.
+
+### Before you start
+
+- A paid [Vibecode plan](/getting-started/plans-and-credits)
+- A [RevenueCat account](https://www.revenuecat.com/) (free to sign up)
+- An [Apple Developer Program](https://developer.apple.com/programs/) membership ($99 a year). See [How to create an Apple Developer account](/guides/apple-developer-account).
+- An existing **Mobile app** (React Native) project
+
+### Step 1: Connect your RevenueCat account
+
+1. Open your project in Vibecode and click the **Payment** tab.
+2. Click **Connect RevenueCat**, sign in to RevenueCat in the popup, and allow Vibecode to use your account.
+3. RevenueCat sends you right back to Vibecode.
+
+<img src="/payments/payments-tab.png" alt="The Payment tab in a Vibecode Mobile app project" style={{maxHeight: '250px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+<Tip>If the popup is blocked, allow popups for Vibecode in your browser and try again.</Tip>
+
+### Step 2: Set your app's name and bundle ID
+
+After you connect, set your **Display Name** (the name under your app icon) and **Bundle Identifier** (your app's unique ID for the App Store). Vibecode suggests a Bundle Identifier for you. Then click **Continue**.
+
+<Warning>You can't change the Bundle Identifier after your first build, so choose it with care.</Warning>
+
+### Step 3: Add Apple's keys to RevenueCat
+
+<Note>Without these two keys, your in-app purchases won't work.</Note>
+
+**App Store Connect API key**
+
+1. In [App Store Connect](https://appstoreconnect.apple.com/), go to **Users and Access → Integrations → App Store Connect API**.
+2. Click **Generate API Key** with "App Manager" access, and download the `.p8` file. You can only download it once.
+3. Note the **Issuer ID** on that page.
+4. In RevenueCat, open your app's settings, upload the `.p8` file, and enter your Issuer ID and Vendor number. The Vendor number is under **Payments and Financial Reports** in App Store Connect.
+
+<Card title="App Store Connect API key configuration" icon="book" href="https://www.revenuecat.com/docs/service-credentials/itunesconnect-app-specific-shared-secret/app-store-connect-api-key-configuration">
+  RevenueCat's full guide
+</Card>
+
+**In-App Purchase key**
+
+1. In App Store Connect, go to **Users and Access → Integrations → In-App Purchase**.
+2. Click **Generate In-App Purchase Key** and download the `.p8` file. You can only download it once.
+3. In RevenueCat, upload it under **In-app purchase key configuration**, add your Issuer ID, and save.
+
+<Card title="In-App Purchase key configuration" icon="book" href="https://www.revenuecat.com/docs/service-credentials/itunesconnect-app-specific-shared-secret/in-app-purchase-key-configuration">
+  RevenueCat's full guide
+</Card>
+
+<Warning>The In-App Purchase key is required. Without it, StoreKit 2 purchases won't be recorded ([RevenueCat](https://www.revenuecat.com/docs/service-credentials/itunesconnect-app-specific-shared-secret/in-app-purchase-key-configuration)).</Warning>
+
+### Step 4: Ask the agent for your products and paywall
+
+Ask in chat, for example:
+
+<CodeGroup>
+```text Monthly subscription
+Create a monthly premium subscription for $4.99
+```
+```text Yearly with a trial
+Add a yearly subscription with a 7-day free trial
+```
+```text Paywall
+Show a paywall when users try to open pro features
+```
+</CodeGroup>
+
+The agent creates the products in RevenueCat and builds the paywall.
+
+<img src="/payments/paywall-example.png" alt="A paywall built by the agent in a Mobile app project" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+### Step 5: Test in Vibecode
+
+Open your app's preview, go to the paywall, check that the products show the right prices, and try a purchase.
+
+<img src="/payments/test-store.png" alt="A test purchase in RevenueCat's Test Store" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+### Step 6: Sync your products to App Store Connect
+
+Ask: "Sync my RevenueCat products with App Store Connect." This creates the products in your App Store Connect account.
+
+<img src="/payments/prompt-to-sync-products.png" alt="A chat message asking the agent to sync products with App Store Connect" style={{maxHeight: '250px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+### Step 7: Finish each product in App Store Connect
+
+Open your app in App Store Connect, go to **Monetization → Subscriptions** (or **In-App Purchases**), and open each product. Add its display name, description and a screenshot of your paywall. Until you do, it shows **Missing Metadata**.
+
+<img src="/payments/asc-missing-metadata.png" alt="An App Store Connect subscription marked Missing Metadata" style={{maxHeight: '400px', display: 'block', margin: '0 auto'}} className="rounded-lg" />
+
+When every product is complete, [publish your app](/getting-started/deploy-app-store). Your first products go to review with that version.
+
+## Frequently asked questions
 
 <AccordionGroup>
+  <Accordion title="Can I add in-app purchases to an iPhone app without coding?">
+    Yes. In an **iOS app** (Swift) project, ask the agent for a subscription in plain words. It connects RevenueCat, builds the paywall, sets up App Store Connect after one Apple sign-in, and tests a purchase in the cloud simulator. See [iOS app (Swift) projects](#ios-app-swift-projects).
+  </Accordion>
+
   <Accordion title="Do I have to use Apple's in-app purchase?">
-    For digital content, features, and subscriptions used in your iPhone app, in-app purchase is required ([guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/)). On the US App Store you can also add a button or link to your own web checkout; outside the US that needs an Apple entitlement, which only some countries offer (3.1.1(a)). RevenueCat runs on top of Apple's in-app purchase system. Physical goods and services used outside the app can use other payment methods.
+    Yes, for digital content, features and subscriptions in your iPhone app ([guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase)). On the US App Store you can link to web checkout, while only some other countries allow it with Apple's permission ([3.1.1(a)](https://developer.apple.com/app-store/review/guidelines/#3.1.1a)). Physical goods and services used outside the app use other payment methods ([3.1.3(e)](https://developer.apple.com/app-store/review/guidelines/#3.1.3e)).
   </Accordion>
 
   <Accordion title="How much does RevenueCat cost?">
-    RevenueCat is free until your app makes $2,500 in monthly tracked revenue. Above that it charges 1% of tracked revenue. Apple's commission is separate. Check [RevenueCat's pricing page](https://www.revenuecat.com/pricing/) for current terms.
+    RevenueCat is free until your app makes $2,500 a month in tracked revenue. Above that, it charges 1% of tracked revenue ([RevenueCat pricing](https://www.revenuecat.com/pricing/)). Apple's commission is separate.
   </Accordion>
 
   <Accordion title="How much does Apple take from in-app purchases?">
-    15% if you're in the App Store Small Business Program (up to $1 million in proceeds a year), and the standard commission above that. Apple's rates differ by country and program, so check App Store Connect for yours.
+    15% once you join the [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/), for developers who made up to $1 million in proceeds the year before. Outside it, you get 70% of a subscription's price in the first year and 85% after a year of paid service ([Apple](https://developer.apple.com/app-store/subscriptions/)).
   </Accordion>
 
   <Accordion title="Can I test purchases without being charged?">
-    Yes. Purchases in TestFlight and development builds use Apple's sandbox, so nobody is charged. In iOS app projects, purchases in the cloud simulator are free too, and the agent can set up a sandbox test account for your iPhone. In existing Expo projects, create a sandbox tester in App Store Connect under **Users and Access → Sandbox** and sign in with it on your test device.
+    Yes. Purchases in the cloud simulator, TestFlight and sandbox installs are free, and nobody is charged. In iOS app projects, the agent can set up a sandbox test account for your iPhone. In existing Mobile app (Expo) projects, create one in App Store Connect under **Users and Access → Sandbox**.
   </Accordion>
 
   <Accordion title="Why aren't my products showing up?">
-    Usually one of three things: the **Paid Apps Agreement** isn't active, the product is missing metadata (including its review screenshot) in App Store Connect, or the bundle ID doesn't match. See [Troubleshooting](#troubleshooting) above.
-  </Accordion>
-
-  <Accordion title="Can I add in-app purchases to a native Swift iOS app?">
-    Yes. In an **iOS app** (Swift) project, ask the agent to add a subscription. It connects RevenueCat, creates the products in App Store Connect, builds the paywall, and tests a purchase in the cloud simulator. See [iOS App Projects](#ios-app-swift-projects).
+    Usually one of three things. The **Paid Apps Agreement** isn't active, a product is missing metadata in App Store Connect, or the bundle ID doesn't match. See [Troubleshooting](#troubleshooting).
   </Accordion>
 
   <Accordion title="Can I use Stripe instead?">
-    For web apps, yes: see [Stripe Setup](/monetization/stripe-setup). Inside an iPhone app, digital goods use Apple's in-app purchase, and on the US App Store you can also link to a Stripe checkout on your website (3.1.1(a)).
+    For web apps, yes: see [Stripe setup](/monetization/stripe-setup). Inside an iPhone app, digital goods use Apple's in-app purchase. On the US App Store you can also link to a Stripe checkout on your website ([3.1.1(a)](https://developer.apple.com/app-store/review/guidelines/#3.1.1a)). For every way to charge, see [Monetization overview](/monetization/overview).
   </Accordion>
 </AccordionGroup>
 
-## Next Steps
+## Next steps
 
 <CardGroup cols={2}>
+  <Card title="Remix Breathe" icon="moon" href="https://www.vibecodeapp.com/templates/breathe">
+    Try the subscription prompt on our meditation app. Free to remix.
+  </Card>
   <Card title="Publish to the App Store" icon="apple" href="/getting-started/deploy-app-store">
-    Submit your app and products for review
+    Submit your app and subscriptions to Apple so people can buy.
   </Card>
-  <Card title="Review Guidelines Checklist" icon="list-check" href="/guides/app-store-review-guidelines">
-    Avoid payment-related rejections
+  <Card title="Avoid App Store rejections" icon="list-check" href="/guides/app-store-review-guidelines">
+    Check the paywall and subscription rules Apple tests before you submit.
   </Card>
-  <Card title="TestFlight" icon="vial" href="/guides/testflight">
-    Test purchases with beta testers
-  </Card>
-  <Card title="Vibecode Pricing" icon="credit-card" href="https://www.vibecodeapp.com/pricing">
-    Compare Vibecode plans
+  <Card title="See Vibecode plans" icon="credit-card" href="https://www.vibecodeapp.com/pricing">
+    Any paid plan can add subscriptions to your app.
   </Card>
 </CardGroup>
