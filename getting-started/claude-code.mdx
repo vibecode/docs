@@ -32,15 +32,13 @@ Prefer to set up Claude Code yourself? As of December 2026, there are two other 
 
 ## How to Vibe Code a Mobile App With Claude (No Terminal)
 
-You have two ways to do it.
-
-**In Vibecode:** there's nothing to set up. Vibecode runs Claude Code in a cloud sandbox.
+**Use Vibecode.** Vibecode runs Claude Code for you in a cloud sandbox, so there's no terminal and nothing to set up.
 
 You type what you want in your browser or the Vibecode iPhone app. Claude builds a native Swift iPhone app, a native Kotlin Android app, or a web app.
 
 An iPhone app runs in a live iOS Simulator in your browser, or on your phone. An Android app runs in a live Android emulator. A web app opens in a browser preview.
 
-**On your own computer:** install Claude Code, pair it with Expo or Xcode, and run the app in a simulator or on your phone. You set up the tools, and an iPhone simulator needs a Mac.
+Rather work on your own computer? Install Claude Code, pair it with Expo or Xcode, and set up the simulator, signing and upload yourself. An iPhone simulator needs a Mac.
 
 | | Claude Code on your computer | Claude Code in Vibecode |
 |---|---|---|
@@ -54,33 +52,29 @@ Start here: [Build an iPhone app with AI](/guides/build-iphone-app-with-ai).
 
 ## Can Claude Build an iPhone App?
 
-Yes. As of November 2026, there are two ways.
+Yes. With Vibecode, Claude builds a real iPhone app you can put on your phone and in the App Store, with no Mac.
 
-**In Vibecode, with no Mac:** Claude Code runs in a cloud sandbox. You describe the app in your browser or the Vibecode iPhone app.
-
-It writes a [native Swift and SwiftUI app](https://www.vibecodeapp.com/ios-app-builder), and cloud Macs build it. You test it in a live iOS Simulator that streams to your browser.
+Describe the app in your browser or the Vibecode iPhone app. Claude Code writes a [native Swift and SwiftUI app](https://www.vibecodeapp.com/ios-app-builder), Vibecode's cloud Macs build it, and you test it in a live iOS Simulator that streams to your browser.
 
 Want the real app on your phone? Click **Publish → Install** and scan the QR code. When it's ready, publish it to the App Store from the same menu. See [Install on Your iPhone](/getting-started/native-ios-apps#install-on-your-iphone).
 
-**On your own computer:** Claude Code writes the Swift code, but you need a Mac with Xcode to build and run it.
+Without Vibecode, Claude Code can write the Swift code on your own computer, but you need a Mac with Xcode to build and run it.
 
 Either way, the App Store needs an [Apple Developer account](/guides/apple-developer-account) ($99/year).
 
 ## How to Make an iOS App With Claude Code Without a Mac
 
-Use Vibecode. It works on Windows, Linux or a Chromebook, because the Mac part runs in the cloud.
+Vibecode is how you use Claude Code to make an iOS app without a Mac: Claude Code writes the Swift in Vibecode's cloud, and Vibecode's Macs build it. It works from Windows, Linux or a Chromebook.
 
 1. Open [vibecodeapp.com](https://www.vibecodeapp.com) in any browser and click **New app**.
 2. Pick **iOS app** and describe your app in plain English.
-3. Claude Code writes the Swift code, and cloud Macs build it.
-4. Test it in the live iOS Simulator in your browser. Keep chatting to change it.
+3. Claude Code writes the Swift code, and Vibecode's cloud Macs build it.
+4. Test it in Vibecode's live iOS Simulator in your browser. Keep chatting to change it.
 5. When it's ready, click **Publish → Publish to App Store** ([Plus](https://www.vibecodeapp.com/pricing), $20/month).
 
-As of November 2026, your first app build is free. You don't need Xcode, a Claude subscription or an API key.
+As of December 2026, your first app build on Vibecode is free. You don't need Xcode, a Claude subscription or an API key.
 
-The other route is React Native with Expo. Claude Code writes the app on your computer, Expo's EAS builds it in the cloud, and Expo Go shows it on your phone. You run the terminal and the build setup yourself.
-
-In Vibecode, there's nothing to set up. See [Build an iPhone app with Claude Code, no Mac needed](https://www.vibecodeapp.com/claude-code).
+For the full walkthrough, see [Build an iPhone app with Claude Code, no Mac needed](https://www.vibecodeapp.com/claude-code). Anthropic covers how Vibecode uses Claude in its [Vibecode case study](https://claude.com/customers/vibecode).
 
 ## Is Claude Code Free?
 
@@ -240,7 +234,7 @@ Every Vibecode project gets its own cloud sandbox, and Claude Code is the agent 
 3. It opens your app, taps or clicks through what it changed, and fixes what it finds ([agent testing](/features/agent-testing))
 4. You see the result in the live preview and keep chatting to change it
 
-Pick the model in the prompt box's model picker. **Claude Sonnet 5.5** is the default, and you can switch to other Claude models, such as Claude Opus 5.5, or to GPT, Gemini, and other models. Usage comes out of your [Vibecode credits](/getting-started/plans-and-credits), so you don't need a Claude subscription or an API key.
+Pick the model in the prompt box's model picker. By default, **Claude Opus 5.6** builds new apps and **Claude Sonnet 5.6** makes the changes after that. You can switch to other Claude models, or to GPT, Gemini, and other models. Usage comes out of your [Vibecode credits](/getting-started/plans-and-credits), so you don't need a Claude subscription or an API key.
 
 <iframe src="https://www.youtube.com/embed/jk9Sav2pISU" title="YouTube video player" frameborder="0" className="w-full aspect-video rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
 
@@ -299,7 +293,7 @@ These work in your terminal and in Vibecode:
   </Accordion>
 
   <Accordion title="Which model does Vibecode use?">
-    Claude Sonnet 5.5 is the default. You can switch models in the model picker in the prompt box, including other Claude models such as Claude Opus 5.5, and GPT and Gemini models.
+    By default, Claude Opus 5.6 builds new apps and Claude Sonnet 5.6 makes the changes after that. You can switch models in the model picker in the prompt box, including other Claude models, GPT, and Gemini.
   </Accordion>
 </AccordionGroup>
 
