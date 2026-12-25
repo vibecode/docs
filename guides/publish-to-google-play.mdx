@@ -1,0 +1,176 @@
+---
+title: "How to Publish an App to Google Play"
+sidebarTitle: "Publish to Google Play"
+description: "Publish your Kotlin or Expo app to Google Play from Vibecode, step by step, with pictures and a 30-second video for each. No Android Studio needed."
+---
+
+Vibecode builds your app, writes the store listing, and sends it to Google Play for you.
+
+**You need one thing:** a [Google Play developer account](https://play.google.com/console/signup). Google charges $25, once.
+
+Pick your app type:
+
+- **[Kotlin app](#kotlin-apps)**: your project has an **Android** tab.
+- **[Expo app](#expo-apps)**: your project says **Mobile**.
+
+Already on Google Play? [Read this first](#already-on-google-play).
+
+## Kotlin Apps
+
+<Frame caption="Publish a Kotlin app in 30 seconds">
+  <video controls muted playsInline preload="metadata" className="w-full rounded-xl" poster="/images/videos/publish-google-play-kotlin-poster.jpg" src="/images/videos/publish-google-play-kotlin.mp4"></video>
+</Frame>
+
+<Steps>
+  <Step title="Click Publish">
+    Open the **Android** tab first.
+
+    <Frame>
+      ![Arrow pointing at the Publish button at the top right of a Vibecode Android project](/images/publish-google-play/kotlin-1-publish.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Publish to Google Play">
+    <Frame>
+      ![Arrow pointing at Publish to Google Play in the Publish menu](/images/publish-google-play/kotlin-2-google-play.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Add a Google Play key">
+    You only do this once.
+
+    <Frame>
+      ![Arrow pointing at the Add a Google Play key button](/images/publish-google-play/kotlin-3-add-key.webp)
+    </Frame>
+  </Step>
+  <Step title="Sign in with Google">
+    Use the account that owns your Google Play developer account. Then go back to Vibecode.
+
+    <Frame>
+      ![Arrow pointing at the email field on the Google sign-in page](/images/publish-google-play/sign-in.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Publish to Google Play">
+    <Frame>
+      ![Arrow pointing at the Publish to Google Play button](/images/publish-google-play/kotlin-5-publish.webp)
+    </Frame>
+  </Step>
+  <Step title="New app? Click Continue in chat">
+    <Frame>
+      ![Arrow pointing at the Continue in chat button](/images/publish-google-play/kotlin-6-continue.webp)
+    </Frame>
+  </Step>
+  <Step title="Press Send">
+    Vibecode creates the app on Google Play, fills in Google's forms, and publishes it.
+
+    <Frame>
+      ![Arrow pointing at the Send button, with the publish request already written in the chat box](/images/publish-google-play/kotlin-7-send.webp)
+    </Frame>
+  </Step>
+  <Step title="Done">
+    Your app is on internal testing. Next: [test it](#test-it), then [go public](#go-public).
+
+    <Frame>
+      ![The panel says Sent to Google Play](/images/publish-google-play/kotlin-8-sent.webp)
+    </Frame>
+  </Step>
+</Steps>
+
+## Expo Apps
+
+<Frame caption="Publish an Expo app in 30 seconds">
+  <video controls muted playsInline preload="metadata" className="w-full rounded-xl" poster="/images/videos/publish-google-play-expo-poster.jpg" src="/images/videos/publish-google-play-expo.mp4"></video>
+</Frame>
+
+<Steps>
+  <Step title="Click Deploy">
+    It says **Deployments** if you've deployed before.
+
+    <Frame>
+      ![Arrow pointing at the Deploy button at the top right of a Vibecode Expo project](/images/publish-google-play/expo-1-deploy.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Publish to Google Play">
+    <Frame>
+      ![Arrow pointing at Publish to Google Play in the Deploy menu](/images/publish-google-play/expo-2-google-play.webp)
+    </Frame>
+  </Step>
+  <Step title="Check your package name">
+    This is your app's permanent ID. You can't change it after the first build.
+
+    <Frame>
+      ![Arrow pointing at the Package name field](/images/publish-google-play/expo-3-package-name.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Add a Google Play key">
+    You only do this once.
+
+    <Frame>
+      ![Arrow pointing at the Add a Google Play key button](/images/publish-google-play/expo-4-add-key.webp)
+    </Frame>
+  </Step>
+  <Step title="Sign in with Google">
+    Use the account that owns your Google Play developer account. Then go back to Vibecode.
+
+    <Frame>
+      ![Arrow pointing at the email field on the Google sign-in page](/images/publish-google-play/sign-in.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Publish to Google Play">
+    The agent takes over in the chat. The first build takes about 20 minutes, and you can close the tab.
+
+    <Frame>
+      ![Arrow pointing at the Publish to Google Play button](/images/publish-google-play/expo-6-publish.webp)
+    </Frame>
+  </Step>
+  <Step title="Done">
+    Next: [test it](#test-it), then [go public](#go-public).
+
+    <Frame>
+      ![The panel says Sent to Google Play](/images/publish-google-play/expo-7-sent.webp)
+    </Frame>
+  </Step>
+</Steps>
+
+## Test It
+
+1. In [Play Console](https://play.google.com/console), open your app.
+2. Go to **Test and release → Testing → Internal testing → Testers**.
+3. Add your Gmail address to an email list and save.
+4. Copy the link on that page and open it on your Android phone.
+
+## Go Public
+
+Type this in your project's chat:
+
+```text
+Publish this to production
+```
+
+Google reviews it, then it's live for everyone.
+
+<Note>
+**New personal developer account?** Google makes you test with 12 people for 14 days first. Send the agent their Gmail addresses and it sets up the test for you.
+</Note>
+
+## Already on Google Play?
+
+You can update your live app from Vibecode and keep your downloads and reviews. Do these two things before you publish.
+
+**1. Use the same package name.** It's the part after `id=` in your Google Play link. In an Expo project, type it in the **Package name** field.
+
+**2. Add your upload key.** This is the keystore file that signed your last version. If Expo built it, choose **Get key from Expo**.
+
+<Frame>
+  ![Arrow pointing at the Upload key button in the Google Play panel](/images/publish-google-play/upload-key-1.webp)
+</Frame>
+
+<Frame>
+  ![Arrow pointing at the Upload keystore file button](/images/publish-google-play/upload-key-2.webp)
+</Frame>
+
+## Publish an Update
+
+Open the same menu and click **Publish a new version**.
+
+## Stuck?
+
+Click **Fix with AI** in the panel, or [contact support](/support).

@@ -177,6 +177,10 @@
             "pages": ["deploying/guide", "deploying/custom-domain"]
           },
           {
+            "group": "Android Apps",
+            "pages": ["guides/publish-to-google-play"]
+          },
+          {
             "group": "iPhone Apps",
             "pages": [
               "getting-started/sharing-app",

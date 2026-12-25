@@ -9,7 +9,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
 
 <AccordionGroup>
   <Accordion title="What is Vibecode?">
-    Vibecode is an AI app builder. You describe an app in plain English and its agent builds a native Swift app for iPhone and iPad, a native Kotlin app for Android, a web app, or all three in one project. You test it in a live preview, share it, publish iPhone apps to the App Store, and install Android apps from a QR code. Vibecode is available on iOS, Android, and the web at vibecodeapp.com.
+    Vibecode is an AI app builder. You describe an app in plain English and its agent builds a native Swift app for iPhone and iPad, a native Kotlin app for Android, a web app, or all three in one project. You test it in a live preview, share it, publish iPhone apps to the App Store, and publish Android apps to Google Play. Vibecode is available on iOS, Android, and the web at vibecodeapp.com.
   </Accordion>
 
   <Accordion title="What makes Vibecode different from other AI app builders?">
@@ -27,6 +27,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
     - **[Sharing](/getting-started/sharing-app)**: Share instantly with anyone via a published link — no App Store submission required
     - **[Export Code](/getting-started/download-code)**: Download your complete source code and deploy it yourself
     - **[App Store](/getting-started/deploy-app-store)**: Submit your app to the Apple App Store for public distribution
+    - **[Google Play](/guides/publish-to-google-play)**: Publish your Kotlin or Expo app to Google Play
 
     Sharing by published link is the fastest way to let people try your app immediately.
   </Accordion>
@@ -40,7 +41,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
   </Accordion>
 
   <Accordion title="Is there a Vibecode Android app?">
-    Yes. The Vibecode Android app is available on [Google Play](https://play.google.com/store/apps/details?id=com.vibecodeapp.app). To build an Android app of your own, choose **Android app** when you start a project: Vibecode writes a [native Kotlin app](https://www.vibecodeapp.com/android-app-builder) you install from a link or QR code.
+    Yes. The Vibecode Android app is available on [Google Play](https://play.google.com/store/apps/details?id=com.vibecodeapp.app). To build an Android app of your own, choose **Android app** when you start a project: Vibecode writes a [native Kotlin app](https://www.vibecodeapp.com/android-app-builder) you install from a link or QR code, or [publish to Google Play](/guides/publish-to-google-play).
   </Accordion>
 
   <Accordion title="Can I use Vibecode to build production-ready apps?">
@@ -60,7 +61,7 @@ Find answers to common questions about Vibecode, our features, and how to get th
   <Accordion title="Will Vibecoded apps work on Android and iOS?">
     It depends on the platform you pick when you create a project:
     - **iOS app**: a [native Swift and SwiftUI app](/getting-started/native-ios-apps) for iPhone and iPad. No React Native. It runs on Apple devices only.
-    - **Android app**: a [native Kotlin and Jetpack Compose app](https://www.vibecodeapp.com/android-app-builder) for Android phones, installed from a link or QR code.
+    - **Android app**: a [native Kotlin and Jetpack Compose app](https://www.vibecodeapp.com/android-app-builder) for Android phones, installed from a link or QR code, or [published to Google Play](/guides/publish-to-google-play).
     - **Web app**: runs in any browser, on iPhone, Android, and computers.
     - **All of them**: choose **Website, iOS & Android** to keep them in one project. See [Multi-app projects](/getting-started/multi-app-projects).
 
@@ -99,6 +100,10 @@ Find answers to common questions about Vibecode, our features, and how to get th
     **[Stripe](/monetization/stripe-setup)**: For one-time payments and custom payment flows — prompt the AI to "add Stripe payment integration" and configure via the ENV tab.
 
     **Important**: Never hardcode API keys in your app or paste them into the chat. Always use environment variables via the Vibecode ENV tab. On the web, when the agent needs a key, it asks in a private card above the chat box and saves what you enter to your environment variables.
+  </Accordion>
+
+  <Accordion title="How do I publish my app to Google Play?">
+    Click **Publish** (**Deploy** in an Expo project), then **Publish to Google Play**, and sign in with Google. Vibecode builds the app and uploads it. See the pictures and video in [Publish to Google Play](/guides/publish-to-google-play).
   </Accordion>
 
   <Accordion title="How do I publish my app to the App Store?">
